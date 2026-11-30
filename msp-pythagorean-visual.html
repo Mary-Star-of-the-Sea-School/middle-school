@@ -146,34 +146,44 @@ function render(){
   const sqC3 = [rightTL[0] + outX*hLen, rightTL[1] + outY*hLen];
   const sqC4 = [rightBR[0] + outX*hLen, rightBR[1] + outY*hLen];
 
-  // Square on leg a (below)
-  const aSq = `<rect x="${originX}" y="${originY}" width="${A*s}" height="${A*s}" fill="rgba(220,38,38,0.25)" stroke="#dc2626" stroke-width="2"/>`;
-  const aLabel = `<text x="${originX + A*s/2}" y="${originY + A*s/2 + 6}" text-anchor="middle" font-size="16" font-weight="900" fill="#7f1d1d">a² = ${A*A}</text>`;
-  // Square on leg b (left)
-  const bSq = `<rect x="${originX - B*s}" y="${originY - B*s}" width="${B*s}" height="${B*s}" fill="rgba(37,99,235,0.25)" stroke="#2563eb" stroke-width="2"/>`;
-  const bLabel = `<text x="${originX - B*s/2}" y="${originY - B*s/2 + 6}" text-anchor="middle" font-size="16" font-weight="900" fill="#1e3a8a">b² = ${B*B}</text>`;
-  // Square on hypotenuse
+  // Text with a white halo so it stays readable over lines
+  const T = (x, y, txt, size, fill, anchor) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor||'middle'}" font-size="${size}" font-weight="900" fill="${fill}" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${txt}</text>`;
+  const tw = (txt, size) => txt.length * size * 0.6;   // approx text width
+  const aS = A*s, bS = B*s;
+  // Squares
+  const aSq = `<rect x="${originX}" y="${originY}" width="${aS}" height="${aS}" fill="rgba(220,38,38,0.25)" stroke="#dc2626" stroke-width="2"/>`;
+  const bSq = `<rect x="${originX - bS}" y="${originY - bS}" width="${bS}" height="${bS}" fill="rgba(37,99,235,0.25)" stroke="#2563eb" stroke-width="2"/>`;
   const cSqPath = `M ${sqC1[0]} ${sqC1[1]} L ${sqC2[0]} ${sqC2[1]} L ${sqC3[0]} ${sqC3[1]} L ${sqC4[0]} ${sqC4[1]} Z`;
   const cSq = `<path d="${cSqPath}" fill="rgba(34,197,94,0.25)" stroke="#059669" stroke-width="2"/>`;
-  // c² label at square center
-  const cSqCx = (sqC1[0] + sqC2[0] + sqC3[0] + sqC4[0])/4;
-  const cSqCy = (sqC1[1] + sqC2[1] + sqC3[1] + sqC4[1])/4;
-  const cLabel = `<text x="${cSqCx}" y="${cSqCy+6}" text-anchor="middle" font-size="16" font-weight="900" fill="#064e3b">c² = ${c2}</text>`;
-
-  // Triangle on top
   const triPath = `M ${rightBL[0]} ${rightBL[1]} L ${rightBR[0]} ${rightBR[1]} L ${rightTL[0]} ${rightTL[1]} Z`;
   const tri = `<path d="${triPath}" fill="#fef3c7" stroke="#1a2a4a" stroke-width="3"/>`;
-  // Right angle marker
   const rm = `<rect x="${rightBL[0]}" y="${rightBL[1]-12}" width="12" height="12" fill="none" stroke="#1a2a4a" stroke-width="2"/>`;
-  // Leg labels
-  const legALabel = `<text x="${originX + A*s/2}" y="${originY - 6}" text-anchor="middle" font-size="14" font-weight="900" fill="#dc2626">a = ${A}</text>`;
-  const legBLabel = `<text x="${originX + 6}" y="${originY - B*s/2}" font-size="14" font-weight="900" fill="#2563eb">b = ${B}</text>`;
-  // Hypotenuse label
-  const hMidX = (rightBR[0] + rightTL[0])/2, hMidY = (rightBR[1] + rightTL[1])/2;
-  const cText = isInt ? c : c.toFixed(2);
-  const hypLabel = `<text x="${hMidX + outX*15}" y="${hMidY + outY*15 + 4}" text-anchor="middle" font-size="14" font-weight="900" fill="#059669">c = ${cText}</text>`;
 
-  svg.innerHTML = aSq + bSq + cSq + aLabel + bLabel + cLabel + tri + rm + legALabel + legBLabel + hypLabel;
+  // Side labels sit just outside the triangle, each on its own side
+  const aTxt = `a = ${A}`, bTxt = `b = ${B}`;
+  const cText = isInt ? c : c.toFixed(2);
+  const cTxt = `c = ${cText}`;
+  const legALabel = T(originX + aS/2, originY + 18, aTxt, 14, '#dc2626');
+  const legBLabel = T(originX - 6, originY - bS/2 + 5, bTxt, 14, '#2563eb', 'end');
+  const hMidX = (rightBR[0] + rightTL[0])/2, hMidY = (rightBR[1] + rightTL[1])/2;
+  const off = (txt, size) => 10 + Math.abs(outX)*tw(txt,size)/2 + Math.abs(outY)*size*0.5;
+  const cOff = off(cTxt, 14);
+  const hypLabel = T(hMidX + outX*cOff, hMidY + outY*cOff + 5, cTxt, 14, '#059669');
+
+  // Area labels: inside the square when there is room, otherwise just outside it
+  const a2Txt = `a² = ${A*A}`, b2Txt = `b² = ${B*B}`, c2Txt = `c² = ${c2}`;
+  const aLabel = (aS >= tw(a2Txt,16) + 12 && aS >= 70)
+    ? T(originX + aS/2, originY + aS/2 + 14, a2Txt, 16, '#7f1d1d')
+    : T(originX + aS/2, originY + Math.max(aS, 24) + 20, a2Txt, 16, '#7f1d1d');
+  const bInside = bS >= tw(b2Txt,16) + 12 && bS >= 70;
+  const bLabel = bInside
+    ? T(originX - bS/2, originY - bS/2 - 14, b2Txt, 16, '#1e3a8a')
+    : T(originX - Math.max(bS, tw(bTxt,14) + 10) - 8, originY - bS/2 + 6, b2Txt, 16, '#1e3a8a', 'end');
+  const c2Need = cOff + 22 + off(c2Txt, 16);
+  const cDist = (hLen >= c2Need + 10) ? Math.max(hLen/2, c2Need) : hLen + off(c2Txt, 16);
+  const cLabel = T(hMidX + outX*cDist, hMidY + outY*cDist + 6, c2Txt, 16, '#064e3b');
+
+  svg.innerHTML = aSq + bSq + cSq + tri + rm + aLabel + bLabel + cLabel + legALabel + legBLabel + hypLabel;
 
   // Equation
   const eq = document.getElementById('eqDisplay');
