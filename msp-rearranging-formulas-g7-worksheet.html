@@ -183,6 +183,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(done){ if(/[0-9.(]/.test(k)||d.value==='Error') d.value=''; done=false; }
       d.value+=k;
     });
+    b.addEventListener('click',function(){ if(window.matchMedia&&matchMedia('(pointer:fine)').matches){ d.focus(); var n=d.value.length; try{d.setSelectionRange(n,n);}catch(_){} } });
   });
   d.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key==='='){e.preventDefault();e.stopPropagation();calc();} });
 });

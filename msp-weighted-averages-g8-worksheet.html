@@ -107,7 +107,7 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 .mcalc-grid button.clr{background:#fee2e2;color:#991b1b;border-color:#fecaca}
 @media print{.mcalc{display:none!important}}
 </style>
-</head><body>
+<style id="mcalc-kb-css">.mcalc:focus{outline:3px solid #60a5fa;outline-offset:2px}.mcalc:focus-within{outline:3px solid #60a5fa;outline-offset:2px}.mcalc-tip{font-size:.7rem;color:#64748b;margin:6px 2px 0;line-height:1.35}</style></head><body>
 <div class="container">
 <header>
   <div class="eyebrow">Grade 8 · Foundations Review</div>
@@ -591,8 +591,10 @@ document.addEventListener('keydown', function(e){
     else { e+=k; }
     c.dataset.expr=e; show(c);
   }
-  document.addEventListener('click',function(ev){var b=ev.target.closest('.mcalc button'); if(!b)return; press(b.closest('.mcalc'),b.dataset.k);});
-  document.addEventListener('keydown',function(ev){var c=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.mcalc'); if(!c)return; var k=ev.key; var map={'Enter':'=','Backspace':'BS','Escape':'C','x':'*','X':'*'}; k=map[k]||k; if(/^[0-9.()+\-*\/=]$/.test(k)||k==='BS'||k==='C'){ev.preventDefault(); press(c,k);}});
+  document.addEventListener('click',function(ev){var c=ev.target.closest&&ev.target.closest('.mcalc'); if(!c)return; try{c.focus({preventScroll:true});}catch(_){c.focus();} var b=ev.target.closest('.mcalc button'); if(b)press(c,b.dataset.k);});
+  function prep(){document.querySelectorAll('.mcalc').forEach(function(c){ if(c.dataset.kb)return; c.dataset.kb='1'; c.setAttribute('tabindex','0'); if(!c.querySelector('.mcalc-tip')){var t=document.createElement('div'); t.className='mcalc-tip'; t.innerHTML='⌨️ Click here, then type numbers on your keyboard. <b>Enter</b> = equals.'; c.appendChild(t);} });}
+  prep(); document.addEventListener('DOMContentLoaded',prep);
+  document.addEventListener('keydown',function(ev){var c=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.mcalc'); if(!c)return; var k=ev.key; var map={'Enter':'=','Backspace':'BS','Delete':'C','Escape':'C','x':'*','X':'*','×':'*','÷':'/'}; k=map[k]||k; if(/^[0-9.()+\-*\/=]$/.test(k)||k==='BS'||k==='C'){ev.preventDefault(); press(c,k);}});
 })();
 </script>
 <!--CHECK-ONE-->
