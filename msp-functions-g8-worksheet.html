@@ -227,20 +227,26 @@ function pgClear(btn){ var svg = btn.closest('.pg-wrap').querySelector('svg.plot
 function __pgFromTables(wrap){
   var svg = wrap.querySelector('svg.plotgrid'); if (!svg) return;
   var d = svg.dataset, pts = __pgPts(svg).filter(function(p){ return p[3] !== 't'; });
+  var offs = [];
   ['A','B'].forEach(function(sn){
     var xs = wrap.querySelectorAll('input.pg-tin[data-s="'+sn+'"][data-c="x"]'), ys = wrap.querySelectorAll('input.pg-tin[data-s="'+sn+'"][data-c="y"]');
     for (var r = 0; r < xs.length; r++){
       var xv = xs[r].value.trim().replace('−','-'), yv = ys[r].value.trim().replace('−','-'), x = parseFloat(xv), y = parseFloat(yv);
       var ok = xv !== '' && yv !== '' && isFinite(x) && isFinite(y), inRange = ok && x >= +d.xmin && x <= +d.xmax && y >= +d.ymin && y <= +d.ymax;
-      xs[r].style.background = ys[r].style.background = (ok && !inRange) ? '#fecaca' : '#fef9c3';
-      xs[r].title = ys[r].title = (ok && !inRange) ? 'Off the graph' : '';
+      xs[r].style.background = ys[r].style.background = (ok && !inRange) ? '#e2e8f0' : '#fef9c3';
+      if (ok && !inRange) offs.push('(' + xv + ', ' + yv + ')');
+      xs[r].title = ys[r].title = (ok && !inRange) ? 'Off the graph (not wrong)' : '';
       if (inRange) pts.push([x, y, sn, 't']);
     }
   });
+  var note = wrap.querySelector('.pg-offnote');
+  if (!note){ note = document.createElement('div'); note.className = 'pg-offnote'; note.style.cssText = 'font-size:.8rem;color:#475569;background:#f1f5f9;border-left:4px solid #94a3b8;border-radius:6px;padding:6px 8px;margin-top:6px;max-width:250px;'; var tb = wrap.querySelector('.pg-table'); tb.parentNode.parentNode.appendChild(note); }
+  note.style.display = offs.length ? '' : 'none';
+  note.innerHTML = offs.length ? '📍 ' + offs.join(', ') + (offs.length > 1 ? ' are' : ' is') + ' off this graph (x from ' + d.xmin + ' to ' + d.xmax + ', y from ' + d.ymin + ' to ' + d.ymax + '), so ' + (offs.length > 1 ? 'they aren\u2019t' : 'it isn\u2019t') + ' plotted. Try an x in that range.' : '';
   svg.setAttribute('data-pts', JSON.stringify(pts)); __pgRender(svg);
 }
 document.addEventListener('input', function(e){ if (e.target.classList && e.target.classList.contains('pg-tin')) __pgFromTables(e.target.closest('.pg-wrap')); });
-(function(){ var oc = pgClear; pgClear = function(btn){ var w = btn.closest('.pg-wrap'); w.querySelectorAll('input.pg-tin').forEach(function(i){ i.value = ''; i.style.background = '#fef9c3'; }); oc(btn); }; })();
+(function(){ var oc = pgClear; pgClear = function(btn){ var w = btn.closest('.pg-wrap'); w.querySelectorAll('input.pg-tin').forEach(function(i){ i.value = ''; i.style.background = '#fef9c3'; }); var nt = w.querySelector('.pg-offnote'); if (nt) nt.style.display = 'none'; oc(btn); }; })();
 </script>
 <script>
 /* A / B / Same choice buttons (Section 5) */
