@@ -94,6 +94,22 @@ input.ans.nocheck { background:#f8fafc; border-color:#cbd5e1; color:#334155; }
 }
 body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important; }
 
+.mcalc{display:inline-block;background:#f1f5f9;border:1.5px solid #94a3b8;border-radius:10px;padding:8px;margin:10px 0 4px;width:220px;vertical-align:top}
+.mcalc-title{font-size:.8rem;font-weight:800;color:#1a2a4a;margin:0 0 6px 2px}
+.mcalc-disp{background:#fff;border:1.5px solid #cbd5e1;border-radius:6px;padding:6px 8px;text-align:right;font:700 1.05rem/1.2 'Segoe UI',Arial,sans-serif;min-height:2.4em;overflow-wrap:anywhere;margin-bottom:6px}
+.mcalc-expr{display:block;font-size:.75rem;color:#64748b;font-weight:600;min-height:1em}
+.mcalc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mcalc-grid button{padding:8px 0;border:1px solid #cbd5e1;border-radius:6px;background:#fff;font-weight:800;font-size:.95rem;cursor:pointer;color:#1f2937}
+.mcalc-grid button:hover{background:#e0f2fe}
+.mcalc-grid button.op{background:#fed7aa;color:#9a3412;border-color:#fdba74}
+.mcalc-grid button.eq{background:#2563eb;color:#fff;border-color:#1e40af}
+.mcalc-grid button.clr{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.mcalc-val').textContent=e===''?'0':e.replace(/[*\/\-+]/g,function(m){return ' '+SYM[m]+' ';}
+.mcalc-expr');
+.mcalc-val').textContent+' ='; e=fmt(v); c.dataset.done='1';}catch(err){ex.textContent=(err==='div0'?'Cannot divide by 0':'Check your entry'); return;}
+.mcalc button'); if(!b)return; press(b.closest('.mcalc'),b.dataset.k);});
+@media print{.mcalc{display:none!important}}
+@media (max-width:700px){.mcalc-wrap .mcalc{position:static!important;width:100%!important;flex:1 1 100%!important}}
 </style></head><body>
 <div class="container">
 <header>
@@ -109,13 +125,15 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 <h2>1️⃣ What Is a Percent?</h2>
 <div class="intro"><strong>Percent</strong> means <em>per 100</em>. 50% = 50/100 = 1/2 = 0.5.</div>
 <h3>Practice:</h3>
-<ol class="qlist">
+<div class="mcalc-wrap" style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;"><div style="flex:1 1 380px;min-width:0;"><ol class="qlist">
 <li>Write 25% as a fraction and a decimal. <input class="ans" data-a="0.25" size="7"></li>
 <li>Write 75% as a fraction and a decimal. <input class="ans" data-a="0.75" size="7"></li>
 <li>Write 10% as a fraction and a decimal. <input class="ans" data-a="0.1" size="6"></li>
 <li>Write 0.6 as a percent. <input class="ans" data-a="60" size="6"></li>
 <li>Write 1/4 as a percent. <input class="ans" data-a="25" size="6"></li>
-</ol>
+</ol></div>
+<div class="mcalc" id="mcalc-wsec1" style="position:sticky;top:12px;margin-top:4px;flex:0 0 220px" data-expr=""><div class="mcalc-title">🧮 Calculator</div><div class="mcalc-disp"><span class="mcalc-expr"></span><span class="mcalc-val">0</span></div><div class="mcalc-grid"><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="BS">⌫</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="/">÷</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="*">×</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="-">−</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button><button type="button" class="op" data-k="+">+</button></div></div>
+</div>
 <button class="check-btn" onclick="checkSection('wsec1')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec1')">↺ Clear</button><span class="score" id="score-wsec1">—</span> <button class="reveal-btn" onclick="toggle('ak1')">Show / Hide Answer Key</button>
 <div id="ak1" class="ak"><h4>Answer Key — Section 1</h4>(1) 25/100 = 1/4 = 0.25 (2) 75/100 = 3/4 = 0.75 (3) 10/100 = 1/10 = 0.1 (4) 60% (5) 25%</div>
 </section>
@@ -124,14 +142,16 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 <div class="intro">To find X% of a number: multiply by X/100 (or by the decimal form).</div>
 <div class="rule"><strong>Example:</strong> 20% of 50 = 0.20 × 50 = 10.</div>
 <h3>Practice:</h3>
-<ol class="qlist">
+<div class="mcalc-wrap" style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;"><div style="flex:1 1 380px;min-width:0;"><ol class="qlist">
 <li>10% of 80 =  <input class="ans" data-a="8" size="6"></li>
 <li>25% of 200 =  <input class="ans" data-a="50" size="6"></li>
 <li>50% of 60 =  <input class="ans" data-a="30" size="6"></li>
 <li>75% of 40 =  <input class="ans" data-a="30" size="6"></li>
 <li>5% of 300 =  <input class="ans" data-a="15" size="6"></li>
 <li>30% of 90 =  <input class="ans" data-a="27" size="6"></li>
-</ol>
+</ol></div>
+<div class="mcalc" id="mcalc-wsec2" style="position:sticky;top:12px;margin-top:4px;flex:0 0 220px" data-expr=""><div class="mcalc-title">🧮 Calculator</div><div class="mcalc-disp"><span class="mcalc-expr"></span><span class="mcalc-val">0</span></div><div class="mcalc-grid"><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="BS">⌫</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="/">÷</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="*">×</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="-">−</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button><button type="button" class="op" data-k="+">+</button></div></div>
+</div>
 <button class="check-btn" onclick="checkSection('wsec2')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec2')">↺ Clear</button><span class="score" id="score-wsec2">—</span> <button class="reveal-btn" onclick="toggle('ak2')">Show / Hide Answer Key</button>
 <div id="ak2" class="ak"><h4>Answer Key — Section 2</h4>(1) 8 (2) 50 (3) 30 (4) 30 (5) 15 (6) 27</div>
 </section>
@@ -139,13 +159,15 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 <h2>3️⃣ Real-World: Tax, Tip, Discount</h2>
 <div class="intro">Tax and tip are ADDED to the total. Discount is SUBTRACTED.</div>
 <h3>Practice:</h3>
-<ol class="qlist">
+<div class="mcalc-wrap" style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;"><div style="flex:1 1 380px;min-width:0;"><ol class="qlist">
 <li>A shirt costs $20. Tax is 5%. Tax amount =  <input class="ans" data-a="1" size="6"></li>
 <li>Total with tax =  <input class="ans" data-a="21" size="6"></li>
 <li>A meal is $30. Tip 20%. Tip =  <input class="ans" data-a="6" size="6"></li>
 <li>A $50 jacket is 30% off. Discount =  <input class="ans" data-a="15" size="6"></li>
 <li>Sale price =  <input class="ans" data-a="35" size="6"></li>
-</ol>
+</ol></div>
+<div class="mcalc" id="mcalc-wsec3" style="position:sticky;top:12px;margin-top:4px;flex:0 0 220px" data-expr=""><div class="mcalc-title">🧮 Calculator</div><div class="mcalc-disp"><span class="mcalc-expr"></span><span class="mcalc-val">0</span></div><div class="mcalc-grid"><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="BS">⌫</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="/">÷</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="*">×</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="-">−</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button><button type="button" class="op" data-k="+">+</button></div></div>
+</div>
 <button class="check-btn" onclick="checkSection('wsec3')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec3')">↺ Clear</button><span class="score" id="score-wsec3">—</span> <button class="reveal-btn" onclick="toggle('ak3')">Show / Hide Answer Key</button>
 <div id="ak3" class="ak"><h4>Answer Key — Section 3</h4>(1) $1 (2) $21 (3) $6 (4) $15 (5) $35</div>
 </section>
@@ -153,12 +175,14 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 <h2>4️⃣ Percent as a Ratio</h2>
 <div class="intro">A percent compares a part to 100. 18 out of 30 = ? %</div>
 <h3>Practice:</h3>
-<ol class="qlist">
+<div class="mcalc-wrap" style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;"><div style="flex:1 1 380px;min-width:0;"><ol class="qlist">
 <li>18 out of 30 as a percent =  <input class="ans" data-a="60" size="6"></li>
 <li>12 out of 20 as a percent =  <input class="ans" data-a="60" size="6"></li>
 <li>6 out of 24 as a percent =  <input class="ans" data-a="25" size="6"></li>
 <li>On a quiz you get 17/20. What percent? <input class="ans" data-a="85" size="6"></li>
-</ol>
+</ol></div>
+<div class="mcalc" id="mcalc-wsec4" style="position:sticky;top:12px;margin-top:4px;flex:0 0 220px" data-expr=""><div class="mcalc-title">🧮 Calculator</div><div class="mcalc-disp"><span class="mcalc-expr"></span><span class="mcalc-val">0</span></div><div class="mcalc-grid"><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="BS">⌫</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="/">÷</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="*">×</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="-">−</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button><button type="button" class="op" data-k="+">+</button></div></div>
+</div>
 <button class="check-btn" onclick="checkSection('wsec4')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec4')">↺ Clear</button><span class="score" id="score-wsec4">—</span> <button class="reveal-btn" onclick="toggle('ak4')">Show / Hide Answer Key</button>
 <div id="ak4" class="ak"><h4>Answer Key — Section 4</h4>(1) 60% (2) 60% (3) 25% (4) 85%</div>
 </section>
@@ -602,4 +626,33 @@ document.addEventListener('keydown', function(e){
 })();
 </script>
 <!--/CHECK-ONE-->
+<script id="mini-calc-js">
+(function(){
+  var SYM={'*':'×','/':'÷','-':'−','+':'+'};
+  function show(c){var e=c.dataset.expr||''; c.querySelector('.mcalc-val').textContent=e===''?'0':e.replace(/[*\/\-+]/g,function(m){return ' '+SYM[m]+' ';});}
+  function evaluate(str){ // safe parser: + - * / ( ) and decimals
+    var t=str.match(/\d*\.?\d+|[()+\-*\/]/g)||[], i=0;
+    function peek(){return t[i];} function next(){return t[i++];}
+    function factor(){var k=next(); if(k==='-')return -factor(); if(k==='+')return factor(); if(k==='('){var v=expr(); if(next()!==')')throw 0; return v;} var n=parseFloat(k); if(isNaN(n))throw 0; return n;}
+    function term(){var v=factor(); while(peek()==='*'||peek()==='/'){var o=next(),r=factor(); if(o==='/'&&r===0)throw 'div0'; v=o==='*'?v*r:v/r;} return v;}
+    function expr(){var v=term(); while(peek()==='+'||peek()==='-'){var o=next(),r=term(); v=o==='+'?v+r:v-r;} return v;}
+    var v=expr(); if(i<t.length)throw 0; return v;
+  }
+  function fmt(v){var r=Math.round(v*1e10)/1e10; return String(r);}
+  function press(c,k){
+    var e=c.dataset.expr||'', ex=c.querySelector('.mcalc-expr');
+    if(c.dataset.done==='1'){ if(/[0-9.(]/.test(k)){e='';} ex.textContent=''; c.dataset.done=''; }
+    if(k==='C'){e='';ex.textContent='';}
+    else if(k==='BS'){e=e.slice(0,-1);}
+    else if(k==='='){ if(!e)return; try{var v=evaluate(e); ex.textContent=c.querySelector('.mcalc-val').textContent+' ='; e=fmt(v); c.dataset.done='1';}catch(err){ex.textContent=(err==='div0'?'Cannot divide by 0':'Check your entry'); return;} }
+    else if(/[*\/+]/.test(k)){ if(e===''&&k!=='-')return; if(/[*\/+\-]$/.test(e))e=e.slice(0,-1); e+=k; }
+    else if(k==='-'){ if(/[*\/+\-]$/.test(e)&&!/[*\/]$/.test(e))e=e.slice(0,-1); e+=k; }
+    else if(k==='.'){ var last=(e.match(/[\d.]*$/)||[''])[0]; if(last.indexOf('.')>=0)return; e+=(last===''?'0.':'.'); }
+    else { e+=k; }
+    c.dataset.expr=e; show(c);
+  }
+  document.addEventListener('click',function(ev){var b=ev.target.closest('.mcalc button'); if(!b)return; press(b.closest('.mcalc'),b.dataset.k);});
+  document.addEventListener('keydown',function(ev){var c=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.mcalc'); if(!c)return; var k=ev.key; var map={'Enter':'=','Backspace':'BS','Escape':'C','x':'*','X':'*'}; k=map[k]||k; if(/^[0-9.()+\-*\/=]$/.test(k)||k==='BS'||k==='C'){ev.preventDefault(); press(c,k);}});
+})();
+</script>
 </body></html>
