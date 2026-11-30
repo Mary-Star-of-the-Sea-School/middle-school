@@ -184,6 +184,10 @@ function render(){
   const cLabel = T(hMidX + outX*cDist, hMidY + outY*cDist + 6, c2Txt, 16, '#064e3b');
 
   svg.innerHTML = aSq + bSq + cSq + tri + rm + aLabel + bLabel + cLabel + legALabel + legBLabel + hypLabel;
+  // Fit the view to the drawing so there is no empty space above it
+  try { const bb = svg.getBBox(), pad = 14;
+    svg.setAttribute('viewBox', `${(bb.x-pad).toFixed(1)} ${(bb.y-pad).toFixed(1)} ${(bb.width+2*pad).toFixed(1)} ${(bb.height+2*pad).toFixed(1)}`);
+    svg.style.width = Math.round((bb.width+2*pad)*1.35) + 'px'; } catch(e) {}
 
   // Equation
   const eq = document.getElementById('eqDisplay');
