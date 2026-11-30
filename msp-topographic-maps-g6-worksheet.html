@@ -113,10 +113,10 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 <ol class="qlist">
 <li>If contour interval is 20 ft and 5 lines separate two points, what's the elevation difference? <input class="ans" data-a="100 ft" size="9"></li>
 <li>Two points 50 m apart horizontally, one at 200 m elevation, other at 250 m. Slope? <input class="ans" data-a="1" size="6"></li>
-<li>Which is steeper: 100 m rise over 500 m run, or 50 m rise over 100 m run? <input class="ans" data-a="0.2" size="6"></li>
+<li>Which is steeper? <strong>A:</strong> 100 m rise over 500 m run, or <strong>B:</strong> 50 m rise over 100 m run. Answer A or B. <input class="ans" data-a="B" size="4"></li>
 </ol>
 <button class="check-btn" onclick="checkSection('wsec1')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec1')">↺ Clear</button><span class="score" id="score-wsec1">—</span> <button class="reveal-btn" onclick="toggle('ak1')">Show / Hide Answer Key</button>
-<div id="ak1" class="ak"><h4>Answer Key — Section 1</h4>(1) 100 ft (2) 50/50 = 1 (or 100%) (3) 50/100 = 0.5 is steeper than 100/500 = 0.2</div>
+<div id="ak1" class="ak"><h4>Answer Key — Section 1</h4>(1) 100 ft (2) 50/50 = 1 (or 100%) (3) B — 50/100 = 0.5 is steeper than A: 100/500 = 0.2</div>
 </section>
 <section class="card" id="wsec2">
 <h2>2️⃣ Slope = Rise/Run</h2>
