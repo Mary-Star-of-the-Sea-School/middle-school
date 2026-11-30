@@ -645,6 +645,9 @@ function abPick(btn){
   inp.value = btn.getAttribute('data-v');
   li.querySelectorAll('.ab-btn').forEach(function(b){ var on = b === btn; b.style.background = on ? '#0f766e' : '#fff'; b.style.color = on ? '#fff' : '#0f766e'; });
   inp.dispatchEvent(new Event('input', {bubbles:true}));
+  var isG = (typeof isGradedMode === 'function') && isGradedMode();
+  if (!isG){ var ok = inp.value.trim().toUpperCase() === String(inp.dataset.a || '').split('|')[0].trim().toUpperCase();
+    inp.classList.toggle('correct', ok); inp.classList.toggle('wrong', !ok); }
 }
 function abSync(){ document.querySelectorAll('input.ab-ans').forEach(function(inp){ var v = (inp.value || '').trim().toUpperCase(); inp.closest('li').querySelectorAll('.ab-btn').forEach(function(b){ var on = b.getAttribute('data-v') === v; b.style.background = on ? '#0f766e' : '#fff'; b.style.color = on ? '#fff' : '#0f766e'; }); }); }
 ['resetQuiz','clearAllAnswers','loadAnswersFromFile'].forEach(function(n){ var f = window[n]; if (typeof f === 'function') window[n] = function(){ var r = f.apply(this, arguments); setTimeout(abSync, 50); setTimeout(abSync, 600); return r; }; });
@@ -655,6 +658,9 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(abSync, 300
   st.textContent = 'input.ab-ans{display:none!important} .ab-btn.ab-ok{border-color:#16a34a!important;background:#16a34a!important;color:#fff!important} .ab-btn.ab-no{border-color:#dc2626!important;background:#dc2626!important;color:#fff!important}';
   document.head.appendChild(st);
   function paint(inp){ var v = (inp.value || '').trim().toUpperCase(), ok = inp.classList.contains('correct'), no = inp.classList.contains('wrong');
+    var row = inp.closest('li').querySelector('.ab-row'), fb = row && row.querySelector('.ab-fb');
+    if (row && !fb){ fb = document.createElement('span'); fb.className = 'ab-fb'; fb.style.cssText = 'align-self:center;font-weight:900;font-size:1rem;margin-left:4px;'; row.appendChild(fb); }
+    if (fb){ fb.textContent = ok ? '✓ Correct!' : (no ? '✗ Try again' : ''); fb.style.color = ok ? '#16a34a' : '#dc2626'; }
     inp.closest('li').querySelectorAll('.ab-btn').forEach(function(b){ var on = b.getAttribute('data-v') === v; b.classList.toggle('ab-ok', on && ok); b.classList.toggle('ab-no', on && no); }); }
   new MutationObserver(function(ms){ ms.forEach(function(m){ if (m.target.classList && m.target.classList.contains('ab-ans')) paint(m.target); }); })
     .observe(document.body, { attributes:true, attributeFilter:['class'], subtree:true });
