@@ -152,39 +152,43 @@ const ninefive = fr('9','5'), fivenine = fr('5','9');
 
 function buildSteps(f, tg){
   const [A,B,C] = f.vars, V = x => v(x);
+  const swapWhy = `Swap sides so ${tg} is on the left`;
   if (f.type === 'temp'){
     if (tg === 'F') return [{why:'Start with the formula', L:V('F'), R:`${ninefive}${V('C')} + 32`}];
     return [
       {why:'Start with the formula', L:V('F'), R:`${ninefive}${V('C')} + 32`},
-      {why:'Subtract 32 from both sides', L:`${V('F')} ${op('− 32')}`, R:`${ninefive}${V('C')} + ${cx('32')} ${op(cx('− 32'))}`, chip:'− 32'},
-      {why:'Simplify: +32 and −32 cancel', L:`${V('F')} − 32`, R:`${ninefive}${V('C')}`},
-      {why:'Multiply both sides by 5/9 (the flip of 9/5)', L:`${op(fivenine)}(${V('F')} − 32)`, R:`${op(cx(fivenine))}${cx(ninefive)}${V('C')}`, chip:'× 5/9'},
-      {why:'Simplify: 5/9 × 9/5 = 1', L:`${fivenine}(${V('F')} − 32)`, R:V('C')},
-      {why:'Swap sides so the answer reads left to right', L:V('C'), R:`${fivenine}(${V('F')} − 32)`, done:true}
+      {why:swapWhy, L:`${ninefive}${V('C')} + 32`, R:V('F')},
+      {why:'Subtract 32 from both sides', L:`${ninefive}${V('C')} + ${cx('32')} ${op(cx('− 32'))}`, R:`${V('F')} ${op('− 32')}`, chip:'− 32'},
+      {why:'Simplify: +32 and −32 cancel', L:`${ninefive}${V('C')}`, R:`${V('F')} − 32`},
+      {why:'Multiply both sides by 5/9 (the flip of 9/5)', L:`${op(cx(fivenine))}${cx(ninefive)}${V('C')}`, R:`${op(fivenine)}(${V('F')} − 32)`, chip:'× 5/9'},
+      {why:'Simplify: 5/9 × 9/5 = 1', L:V('C'), R:`${fivenine}(${V('F')} − 32)`, done:true}
     ];
   }
   if (tg === A) return [{why:'Start with the formula', L:V(A), R: f.type==='frac' ? fr(V(B),V(C)) : `${V(B)} × ${V(C)}`}];
   if (f.type === 'frac'){
-    const s = [
+    if (tg === B) return [
       {why:'Start with the formula', L:V(A), R:fr(V(B),V(C))},
-      {why:`${C} is dividing, so multiply both sides by ${C}`, L:`${V(A)} ${op('× ' + C)}`, R:`${fr(V(B), cx(V(C)))} ${op(cx('× ' + C))}`, chip:'× ' + C},
-      {why:`Simplify: ÷ ${C} and × ${C} cancel`, L:`${V(A)} × ${V(C)}`, R:V(B)}
+      {why:swapWhy, L:fr(V(B),V(C)), R:V(A)},
+      {why:`${C} is dividing, so multiply both sides by ${C}`, L:`${fr(V(B), cx(V(C)))} ${op(cx('× ' + C))}`, R:`${V(A)} ${op('× ' + C)}`, chip:'× ' + C},
+      {why:`Simplify: ÷ ${C} and × ${C} cancel`, L:V(B), R:`${V(A)} × ${V(C)}`, done:true}
     ];
-    if (tg === B) s.push({why:'Swap sides so the answer reads left to right', L:V(B), R:`${V(A)} × ${V(C)}`, done:true});
-    else {
-      s.push({why:`${A} is multiplying ${C}, so divide both sides by ${A}`, L:fr(`${cx(V(A))} × ${V(C)}`, op(cx(A))), R:fr(V(B), op(A)), chip:'÷ ' + A});
-      s.push({why:`Simplify: × ${A} and ÷ ${A} cancel`, L:V(C), R:fr(V(B),V(A)), done:true});
-    }
-    return s;
+    // tg === C: it sits on the bottom, so multiplying both sides by it brings it to the left side
+    return [
+      {why:'Start with the formula', L:V(A), R:fr(V(B),V(C))},
+      {why:`${C} is dividing on the right, so multiply both sides by ${C} — this moves ${C} to the left`, L:`${V(A)} ${op('× ' + C)}`, R:`${fr(V(B), cx(V(C)))} ${op(cx('× ' + C))}`, chip:'× ' + C},
+      {why:`Simplify: ÷ ${C} and × ${C} cancel`, L:`${V(A)} × ${V(C)}`, R:V(B)},
+      {why:`${A} is multiplying ${C}, so divide both sides by ${A}`, L:fr(`${cx(V(A))} × ${V(C)}`, op(cx(A))), R:fr(V(B), op(A)), chip:'÷ ' + A},
+      {why:`Simplify: × ${A} and ÷ ${A} cancel`, L:V(C), R:fr(V(B),V(A)), done:true}
+    ];
   }
   // prod: A = B × C ; solve for B or C
   const other = tg === B ? C : B;
-  const R1 = tg === B ? `${V(B)} × ${cx(V(C))}` : `${cx(V(B))} × ${V(C)}`;
+  const L1 = tg === B ? `${V(B)} × ${cx(V(C))}` : `${cx(V(B))} × ${V(C)}`;
   return [
     {why:'Start with the formula', L:V(A), R:`${V(B)} × ${V(C)}`},
-    {why:`${other} is multiplying ${tg}, so divide both sides by ${other}`, L:fr(V(A), op(other)), R:fr(R1, op(cx(other))), chip:'÷ ' + other},
-    {why:`Simplify: × ${other} and ÷ ${other} cancel`, L:fr(V(A),V(other)), R:V(tg)},
-    {why:'Swap sides so the answer reads left to right', L:V(tg), R:fr(V(A),V(other)), done:true}
+    {why:swapWhy, L:`${V(B)} × ${V(C)}`, R:V(A)},
+    {why:`${other} is multiplying ${tg}, so divide both sides by ${other}`, L:fr(L1, op(cx(other))), R:fr(V(A), op(other)), chip:'÷ ' + other},
+    {why:`Simplify: × ${other} and ÷ ${other} cancel`, L:V(tg), R:fr(V(A),V(other)), done:true}
   ];
 }
 
