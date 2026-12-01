@@ -676,4 +676,84 @@ if (typeof window.clearAllAnswers !== 'function') window.clearAllAnswers = funct
   if (st) st.textContent = 'All answers cleared';
 };
 </script><!--/CLEAR-ALL-->
+<script id="expr-equiv-js">
+/* Accept any algebraically equivalent answer: 1/2(P−2w), 1/2 x (p-2w), 0.5*(P-2w), P/2 − w, l = (P−2w)/2 … */
+(function(){
+  if (typeof window.isCorrect !== 'function' || window.__exprEquivOn) return; window.__exprEquivOn = true;
+  function norm(s){
+    return String(s == null ? '' : s).replace(/[−–—]/g,'-').replace(/[×·⋅]/g,'*').replace(/÷/g,'/')
+      .replace(/½/g,'(1/2)').replace(/π/g,'#').replace(/pi/gi,'#').replace(/\s+/g,'').replace(/[\[{]/g,'(').replace(/[\]}]/g,')');
+  }
+  function dropLhs(s){ return s.replace(/^[A-Za-z]=(?!=)/,''); }
+  function letters(s){ return (s.match(/[A-Za-z]/g) || []); }
+  function tokenize(s, timesX){
+    var t = [], i = 0;
+    while (i < s.length){
+      var c = s[i];
+      if (/[0-9.]/.test(c)){ var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; var n = s.slice(i,j); if (!/^\d*\.?\d+$|^\d+\.$/.test(n)) return null; t.push({k:'n', v:parseFloat(n)}); i = j; continue; }
+      if (c === '#'){ t.push({k:'n', v:Math.PI}); i++; continue; }
+      if (/[A-Za-z]/.test(c)){ if (timesX && (c === 'x' || c === 'X')) t.push({k:'*'}); else t.push({k:'v', v:c}); i++; continue; }
+      if ('+-*/^()'.indexOf(c) >= 0){ t.push({k:c}); i++; continue; }
+      return null;
+    }
+    return t;
+  }
+  function parse(t, tight){
+    var i = 0;
+    function peek(){ return t[i] ? t[i].k : null; }
+    function startsAtom(){ var k = peek(); return k === 'n' || k === 'v' || k === '('; }
+    function atom(){
+      var k = peek(); if (!k) throw 0;
+      if (k === 'n'){ var v = t[i++].v; return function(){ return v; }; }
+      if (k === 'v'){ var name = t[i++].v; return function(env){ return env[name]; }; }
+      if (k === '('){ i++; var e = expr(); if (peek() === ')') i++; else throw 0; return e; }
+      throw 0;
+    }
+    function power(){ var b = atom(); if (peek() === '^'){ i++; var e = unary(); return function(env){ return Math.pow(b(env), e(env)); }; } return b; }
+    function unary(){ if (peek() === '-'){ i++; var u = unary(); return function(env){ return -u(env); }; } if (peek() === '+'){ i++; return unary(); } return power(); }
+    function implicitChain(){ var a = unary(); while (startsAtom()){ var b = power(), a0 = a; a = (function(x, y){ return function(env){ return x(env) * y(env); }; })(a0, b); } return a; }
+    function term(){
+      var unit = tight ? implicitChain : unary;
+      var a = unit();
+      while (true){
+        var k = peek();
+        if (k === '*' || k === '/'){ i++; var b = unit(), a0 = a, div = k === '/'; a = (function(x, y, d){ return function(env){ return d ? x(env) / y(env) : x(env) * y(env); }; })(a0, b, div); }
+        else if (!tight && startsAtom()){ var c = power(), a1 = a; a = (function(x, y){ return function(env){ return x(env) * y(env); }; })(a1, c); }
+        else break;
+      }
+      return a;
+    }
+    function expr(){ var a = term(); while (peek() === '+' || peek() === '-'){ var k = t[i++].k, b = term(), a0 = a; a = (function(x, y, plus){ return function(env){ return plus ? x(env) + y(env) : x(env) - y(env); }; })(a0, b, k === '+'); } return a; }
+    var f = expr(); if (i !== t.length) throw 0; return f;
+  }
+  function compile(s, timesX){ var t = tokenize(s, timesX); if (!t || !t.length) return []; var out = []; [false, true].forEach(function(tight){ try { out.push(parse(t, tight)); } catch(e){} }); return out; }
+  function equiv(user, exp){
+    var u = dropLhs(norm(user)), e = dropLhs(norm(exp));
+    if (!u || !e || /=/.test(u) || /=/.test(e)) return false;
+    var eL = letters(e); if (!eL.length) return false;                      // only for answers with letters
+    var lower = {}; eL.forEach(function(c){ lower[c.toLowerCase()] = (lower[c.toLowerCase()] || {}); lower[c.toLowerCase()][c] = 1; });
+    var caseFree = Object.keys(lower).every(function(k){ return Object.keys(lower[k]).length === 1; });
+    if (caseFree){ var map = {}; eL.forEach(function(c){ map[c.toLowerCase()] = c; }); u = u.replace(/[A-Za-z]/g, function(c){ return map[c.toLowerCase()] || c; }); }
+    var timesX = !lower['x'];
+    var uL = letters(u).filter(function(c){ return !(timesX && (c === 'x' || c === 'X')); });
+    var eSet = {}; eL.forEach(function(c){ eSet[c] = 1; });
+    if (uL.some(function(c){ return !eSet[c]; })) return false;            // no letters that aren't in the answer
+    var ef = compile(e, false), uf = compile(u, timesX); if (!ef.length || !uf.length) return false;
+    var vars = Object.keys(eSet), trials = [];
+    for (var k = 0; k < 4; k++){ var env = {}; vars.forEach(function(c, j){ env[c] = 1.37 + ((k * 7 + j * 3) % 11) * 0.613 + j * 0.211; }); trials.push(env); }
+    return ef.some(function(E){ return uf.some(function(U){
+      return trials.every(function(env){ var a = U(env), b = E(env); return isFinite(a) && isFinite(b) && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)); });
+    }); });
+  }
+  var orig = window.isCorrect;
+  window.isCorrect = function(s, e){
+    var r = orig.apply(this, arguments);
+    if (r === true || e == null) return r;
+    var alts = String(e).split('|');
+    for (var q = 0; q < alts.length; q++){ if (equiv(s, alts[q])) return true; }
+    return r;
+  };
+  window.__exprEquiv = equiv;
+})();
+</script>
 </body></html>
