@@ -52,6 +52,7 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
   <div class="eyebrow">Math 8 · Functions · Function Lab</div>
   <h1>🚗 Function Lab: The Speed Machine</h1>
   <p class="tagline">Change the input x, and the function decides how fast the car goes.</p>
+  <p style="margin-top:8px;"><a href="#missions" style="display:inline-block;background:#db2777;color:#fff;font-weight:900;text-decoration:none;padding:7px 16px;border-radius:999px;">🎯 Jump to Function Missions</a></p>
 </header>
 
 <div class="card">
@@ -129,6 +130,165 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
   </div>
   <div class="tip">💡 Press <strong>+</strong> and <strong>−</strong> one step at a time and watch the <strong>change</strong> column. For a <strong>linear</strong> function the speed always changes by the same amount (the slope). For a <strong>nonlinear</strong> function the change keeps growing.</div>
 </div>
+
+<div class="card" id="missions" style="border-top-color:#db2777;">
+  <h2>🎯 Function Missions: Find the Rule!</h2>
+  <p style="color:#475569;margin-bottom:10px;">Each mission gives you a goal and some data that <b>must</b> be true. Your job: write the function <b>f(x)</b> that makes every target come true. When your function hits every ⭐ on the graph, the mission is complete!</p>
+  <div id="msPick" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px;"></div>
+  <div id="msTotal" style="text-align:center;font-weight:900;color:#b45309;margin-bottom:10px;"></div>
+  <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:16px;" class="ms-grid">
+    <div>
+      <div id="msStory" style="background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:12px 14px;"></div>
+      <table class="hist" style="margin-top:10px;"><thead><tr><th id="msXh">x</th><th id="msYh">target</th><th>your f(x)</th><th></th></tr></thead><tbody id="msTable"></tbody></table>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;">
+        <label for="msF" style="font-weight:900;font-family:Consolas,monospace;font-size:1.15rem;">f(x) =</label>
+        <input id="msF" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 3x + 2" style="flex:1 1 160px;min-width:140px;font-family:Consolas,monospace;font-size:1.15rem;padding:8px 10px;border:2px solid #94a3b8;border-radius:8px;">
+        <button type="button" id="msGo" style="border:none;background:#db2777;color:#fff;border-radius:10px;padding:9px 18px;font-weight:900;font-size:1rem;cursor:pointer;">🚀 Launch</button>
+      </div>
+      <div id="msMsg" style="margin-top:10px;min-height:1.6em;font-weight:700;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" id="msHint" style="border:2px solid #b45309;background:#fff;color:#b45309;border-radius:999px;padding:5px 14px;font-weight:800;cursor:pointer;">💡 Hint</button>
+        <button type="button" id="msClear" style="border:none;background:#64748b;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;">Clear</button>
+        <button type="button" id="msNext" style="border:none;background:#059669;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;display:none;">Next mission ▶</button>
+      </div>
+      <div id="msHints" style="margin-top:8px;"></div>
+    </div>
+    <div>
+      <svg id="msGraph" viewBox="0 0 420 320" style="width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;" role="img" aria-label="mission graph"></svg>
+      <div class="tip" style="margin-top:10px;">🧠 <b>Strategy:</b> Start with <b>f(0)</b> (the starting value). Then find how much the output changes for each +1 in x: <b>change in output ÷ change in input</b>. If that change is not the same every time, the function is <b>nonlinear</b> — try x², or something that doubles.</div>
+    </div>
+  </div>
+</div>
+<style>@media (max-width:760px){ .ms-grid{ grid-template-columns:1fr !important; } } .ms-chip{ border:2px solid #db2777;background:#fff;color:#9d174d;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer;font-family:inherit;font-size:.9rem; } .ms-chip.on{ background:#db2777;color:#fff; } .ms-chip .st{ color:#f59e0b;margin-left:4px; } .ms-chip.on .st{ color:#fde68a; } #msF.bad{ border-color:#dc2626; } #msF.good{ border-color:#059669;background:#ecfdf5; }</style>
+<script id="missions-js">
+(function(){
+  const M = [
+    { e:'🚗', name:'Cruise Control', xl:'pedal presses', yl:'speed (mph)',
+      story:'The race team wants the car to speed up the <b>same amount</b> with every press of the pedal. Parked at 0 presses. The test driver recorded these speeds.',
+      goal:'Program the car’s speed function.', pts:[[0,0],[2,20],[5,50],[8,80]], xmax:10, ymin:0, ymax:100, lin:true },
+    { e:'🍕', name:'Pizza Party', xl:'pizzas', yl:'total cost ($)',
+      story:'The class is ordering pizza. The shop charges the same price per pizza <b>plus</b> one delivery fee. Their receipts say 1 pizza = $17, 3 pizzas = $41, 5 pizzas = $65.',
+      goal:'Write the cost function for the class budget app.', pts:[[1,17],[3,41],[5,65]], xmax:8, ymin:0, ymax:110, lin:true },
+    { e:'🎢', name:'Coaster Drop', xl:'seconds', yl:'height (m)',
+      story:'A roller-coaster cart starts at the top of a 90 m track and drops the same height every second until it reaches the ground.',
+      goal:'Find the height function so the safety computer knows where the cart is.', pts:[[0,90],[2,60],[6,0]], xmax:7, ymin:0, ymax:100, lin:true },
+    { e:'🔋', name:'Battery Saver', xl:'hours of gaming', yl:'battery (%)',
+      story:'Your phone starts fully charged. While gaming it loses the same percent each hour. After 5 hours it shows 60%; after 10 hours, 20%.',
+      goal:'Build the battery predictor so you know when to stop.', pts:[[0,100],[5,60],[10,20]], xmax:12, ymin:0, ymax:110, lin:true },
+    { e:'🏄', name:'Surf Shop', xl:'hours', yl:'rental cost ($)',
+      story:'A Waikīkī surf shop rents a board for a set price per hour plus a one-time wetsuit fee. 1 hour = $35, 2 hours = $50, 4 hours = $80.',
+      goal:'Write the rental price function for the shop’s sign.', pts:[[1,35],[2,50],[4,80]], xmax:6, ymin:0, ymax:120, lin:true },
+    { e:'🟩', name:'Lawn Squares', xl:'side length (m)', yl:'grass needed (m²)',
+      story:'The school is planting square lawns. A 2 m by 2 m lawn needs 4 m² of grass, 3 m by 3 m needs 9 m², and 5 m by 5 m needs 25 m².',
+      goal:'Find the grass function. Careful — is the change the same each time?', pts:[[2,4],[3,9],[5,25]], xmax:6, ymin:0, ymax:40, lin:false },
+    { e:'🦠', name:'Germ Alert', xl:'hours', yl:'germs',
+      story:'3 germs land on a lunch tray. Every hour, the number of germs <b>doubles</b>: 3, 6, 12, … The nurse needs a prediction.',
+      goal:'Find the germ function. (Hint: repeated × 2 means a power of 2.)', pts:[[0,3],[1,6],[2,12],[4,48]], xmax:5, ymin:0, ymax:100, lin:false },
+    { e:'🚀', name:'Boss Level: Launch Code', xl:'x', yl:'f(x)',
+      story:'Mission Control lost the rule for the launch computer. All that’s left is this data.',
+      goal:'Crack the code: find f(x) that matches every row.', pts:[[1,7],[2,11],[5,23],[10,43]], xmax:11, ymin:0, ymax:50, lin:true }
+  ];
+  const $ = id => document.getElementById(id);
+  let cur = 0, hintsUsed = 0, lastFn = null, solved = false;
+  let stars = {}; try { stars = JSON.parse(localStorage.getItem('msos-fn-missions') || '{}'); } catch(e) {}
+  const save = () => { try { localStorage.setItem('msos-fn-missions', JSON.stringify(stars)); } catch(e) {} };
+  const fmt = v => { const r = Math.round(v * 1000) / 1000; return String(r).replace('-', '−'); };
+  function picker(){
+    $('msPick').innerHTML = M.map((m, i) => `<button type="button" class="ms-chip${i === cur ? ' on' : ''}" data-i="${i}">${m.e} ${i + 1}. ${m.name}<span class="st">${'★'.repeat(stars[i] || 0)}</span></button>`).join('');
+    $('msPick').querySelectorAll('button').forEach(b => b.onclick = () => load(+b.dataset.i));
+    const tot = Object.values(stars).reduce((a, b) => a + b, 0);
+    $('msTotal').textContent = `⭐ Stars earned: ${tot} / ${M.length * 3}` + (tot === M.length * 3 ? ' — Function Master! 🏆' : '');
+  }
+  function load(i){
+    cur = i; hintsUsed = 0; lastFn = null; solved = false;
+    const m = M[i];
+    $('msStory').innerHTML = `<div style="font-size:1.15rem;font-weight:900;color:#9a3412;">${m.e} Mission ${i + 1}: ${m.name}</div><p style="margin:6px 0;">${m.story}</p><div style="font-weight:800;color:#1a2a4a;">🎯 ${m.goal}</div>`;
+    $('msXh').textContent = 'x (' + m.xl + ')'; $('msYh').textContent = 'target (' + m.yl + ')';
+    $('msF').value = ''; $('msF').className = ''; $('msMsg').textContent = ''; $('msHints').innerHTML = ''; $('msNext').style.display = 'none';
+    table(); draw(); picker();
+  }
+  function table(){
+    const m = M[cur];
+    $('msTable').innerHTML = m.pts.map(([x, y]) => {
+      let got = '', mark = '';
+      if (lastFn){ const v = lastFn(x); const ok = isFinite(v) && Math.abs(v - y) < 1e-6; got = isFinite(v) ? fmt(v) : '?'; mark = ok ? '<span style="color:#059669;font-weight:900">✓</span>' : '<span style="color:#dc2626;font-weight:900">✗</span>'; }
+      return `<tr><td>${x}</td><td><b>${fmt(y)}</b></td><td>${got}</td><td>${mark}</td></tr>`;
+    }).join('');
+  }
+  function draw(rider){
+    const m = M[cur], L = 48, T = 14, W = 356, H = 266;
+    const X = x => L + x / m.xmax * W, Y = y => T + H - (y - m.ymin) / (m.ymax - m.ymin) * H;
+    let g = '';
+    const xs = m.xmax <= 12 ? 1 : 2, ystep = niceStep(m.ymax - m.ymin);
+    for (let x = 0; x <= m.xmax; x += xs) g += `<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${T + H}" stroke="#e2e8f0"/><text x="${X(x)}" y="${T + H + 15}" font-size="11" text-anchor="middle" fill="#475569">${x}</text>`;
+    for (let y = m.ymin; y <= m.ymax + 1e-9; y += ystep) g += `<line x1="${L}" y1="${Y(y)}" x2="${L + W}" y2="${Y(y)}" stroke="#e2e8f0"/><text x="${L - 6}" y="${Y(y) + 4}" font-size="11" text-anchor="end" fill="#475569">${fmt(y)}</text>`;
+    g += `<line x1="${L}" y1="${T + H}" x2="${L + W}" y2="${T + H}" stroke="#334155" stroke-width="1.6"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T + H}" stroke="#334155" stroke-width="1.6"/>`;
+    g += `<text x="${L + W}" y="${T + H + 30}" font-size="12" font-weight="800" text-anchor="end" fill="#1a2a4a">x = ${m.xl}</text>`;
+    g += `<text transform="translate(12,${T + H / 2}) rotate(-90)" font-size="12" font-weight="800" text-anchor="middle" fill="#1a2a4a">${m.yl}</text>`;
+    g += `<defs><clipPath id="msClip"><rect x="${L}" y="${T}" width="${W}" height="${H}"/></clipPath></defs>`;
+    if (lastFn){
+      let d = '', pen = false;
+      for (let k = 0; k <= 200; k++){ const x = k / 200 * m.xmax, y = lastFn(x); if (!isFinite(y)) { pen = false; continue; } const yy = Math.max(-1e4, Math.min(1e4, Y(y))); d += (pen ? ' L' : ' M') + X(x).toFixed(1) + ',' + yy.toFixed(1); pen = true; }
+      g += `<path d="${d}" fill="none" stroke="${solved ? '#059669' : '#7c3aed'}" stroke-width="3" clip-path="url(#msClip)"/>`;
+    }
+    m.pts.forEach(([x, y]) => { const hit = lastFn && Math.abs(lastFn(x) - y) < 1e-6;
+      g += `<text x="${X(x)}" y="${Y(y) + 7}" font-size="22" text-anchor="middle">${hit ? '🌟' : '⭐'}</text>`;
+      g += `<text x="${X(x) + 12}" y="${Y(y) - 8}" font-size="11" font-weight="800" fill="#9a3412" paint-order="stroke" stroke="#fff" stroke-width="3">(${x}, ${fmt(y)})</text>`; });
+    if (rider) g += `<text x="${X(rider[0])}" y="${Y(rider[1]) - 6}" font-size="26" text-anchor="middle">${m.e}</text>`;
+    $('msGraph').innerHTML = g;
+  }
+  function niceStep(span){ const raw = span / 8, p = Math.pow(10, Math.floor(Math.log10(raw))); for (const k of [1, 2, 2.5, 5, 10]) if (k * p >= raw) return k * p; return 10 * p; }
+  function chime(){ try { const A = window.AudioContext || window.webkitAudioContext; const a = new A(); [523, 659, 784, 1047].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, a.currentTime + i * 0.12); g.gain.exponentialRampToValueAtTime(0.25, a.currentTime + i * 0.12 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + i * 0.12 + 0.35); o.connect(g); g.connect(a.destination); o.start(a.currentTime + i * 0.12); o.stop(a.currentTime + i * 0.12 + 0.4); }); } catch(e) {} }
+  function ride(){
+    const m = M[cur], fn = lastFn, me = cur, t0 = performance.now(), dur = 2200;
+    (function step(now){ if (cur !== me || lastFn !== fn) return; const k = Math.min(1, (now - t0) / dur), x = k * m.xmax; draw([x, Math.max(m.ymin, Math.min(m.ymax, fn(x)))]); if (k < 1) requestAnimationFrame(step); else draw(); })(t0);
+  }
+  function launch(){
+    const src = $('msF').value.trim(), fn = (typeof compileF === 'function') ? compileF(src) : null;
+    if (!fn){ $('msF').className = 'bad'; $('msMsg').innerHTML = '<span style="color:#dc2626">I can’t read that. Use x, numbers, + − × ÷, ^ for powers and ( ). Example: 4x + 20</span>'; return; }
+    lastFn = fn; const m = M[cur];
+    const hits = m.pts.filter(([x, y]) => Math.abs(fn(x) - y) < 1e-6).length;
+    solved = hits === m.pts.length;
+    table(); draw();
+    if (solved){
+      const s = hintsUsed === 0 ? 3 : hintsUsed === 1 ? 2 : 1; stars[cur] = Math.max(stars[cur] || 0, s); save(); picker();
+      $('msF').className = 'good';
+      $('msMsg').innerHTML = `<span style="color:#059669;font-size:1.1rem">🎉 Mission complete! ${'★'.repeat(s)} ${m.lin ? 'Linear function' : 'Nonlinear function'} — every target hit.</span>`;
+      $('msNext').style.display = cur < M.length - 1 ? '' : 'none'; chime(); ride();
+    } else {
+      $('msF').className = 'bad';
+      const miss = m.pts.find(([x, y]) => !(Math.abs(fn(x) - y) < 1e-6));
+      $('msMsg').innerHTML = `<span style="color:#b45309">${hits} of ${m.pts.length} targets hit. Check x = ${miss[0]}: you got ${fmt(fn(miss[0]))}, but the target is ${fmt(miss[1])}.</span>`;
+    }
+  }
+  function hint(){
+    const m = M[cur], p = m.pts, H = [];
+    const [x1, y1] = p[0], [x2, y2] = p[1], rate = (y2 - y1) / (x2 - x1);
+    if (m.lin){
+      const b = y1 - rate * x1;
+      H.push(`Find the <b>rate of change</b>: (${fmt(y2)} − ${fmt(y1)}) ÷ (${x2} − ${x1}) = <b>${fmt(rate)}</b> for each +1 in x. Check another pair — is it the same? Then the function is linear.`);
+      H.push(`Find the <b>starting value f(0)</b>: work backward from (${x1}, ${fmt(y1)}) by ${x1} step${x1 === 1 ? '' : 's'} of ${fmt(rate)}: ${fmt(y1)} − ${fmt(rate)} × ${x1} = <b>${fmt(b)}</b>.`);
+      H.push(`Put them together: f(x) = (rate)·x + (start) = <b>${fmt(rate)}x ${b < 0 ? '−' : '+'} ${fmt(Math.abs(b))}</b>`);
+    } else if (m.name === 'Lawn Squares'){
+      H.push('The changes are not equal (4 → 9 is +5, 9 → 25 is +16), so it is <b>nonlinear</b>.');
+      H.push('Area of a square = side × side. What do you do to x?');
+      H.push('Try <b>f(x) = x^2</b> (type x^2 for x²).');
+    } else {
+      H.push('The germs go 3 → 6 → 12: each hour you <b>multiply by 2</b>, not add. Nonlinear!');
+      H.push('After x hours you have multiplied by 2 a total of x times: 2 × 2 × … = 2^x.');
+      H.push('Start with 3 germs: <b>f(x) = 3 × 2^x</b> (type 3*2^x).');
+    }
+    if (hintsUsed < H.length) hintsUsed++;
+    $('msHints').innerHTML = H.slice(0, hintsUsed).map((h, i) => `<div class="note" style="margin-top:6px;">💡 Hint ${i + 1}: ${h}</div>`).join('');
+  }
+  $('msGo').onclick = launch;
+  $('msF').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); launch(); } });
+  $('msHint').onclick = hint;
+  $('msClear').onclick = () => { $('msF').value = ''; $('msF').className = ''; lastFn = null; solved = false; $('msMsg').textContent = ''; table(); draw(); $('msF').focus(); };
+  $('msNext').onclick = () => load(Math.min(M.length - 1, cur + 1));
+  load(0);
+})();
+</script>
 
 <footer>Mary, Star of the Sea School · 8th Grade Math · Dr. Park · Function Lab</footer>
 </div>
