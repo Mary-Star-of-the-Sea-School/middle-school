@@ -383,7 +383,8 @@ function checkAllWorksheet() {
 document.addEventListener('keydown', function(e){
   if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('ans')) {
     e.preventDefault();
-    var inputs = Array.from(document.querySelectorAll('input.ans, input.free'));
+    var scope = e.target.closest('section') || document;   // stay inside this section
+    var inputs = Array.from(scope.querySelectorAll('input.ans, input.free'));
     var i = inputs.indexOf(e.target);
     if (i >= 0 && i < inputs.length - 1) inputs[i+1].focus(); else e.target.blur();
   }
