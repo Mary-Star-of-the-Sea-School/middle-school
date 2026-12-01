@@ -204,7 +204,7 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
     const m = M[i];
     $('msStory').innerHTML = `<div style="font-size:1.15rem;font-weight:900;color:#9a3412;">${m.e} Mission ${i + 1}: ${m.name}</div><p style="margin:6px 0;">${m.story}</p><div style="font-weight:800;color:#1a2a4a;">🎯 ${m.goal}</div>`;
     $('msXh').textContent = 'x (' + m.xl + ')'; $('msYh').textContent = 'target (' + m.yl + ')';
-    $('msF').value = ''; $('msF').className = ''; $('msMsg').textContent = ''; $('msHints').innerHTML = ''; $('msNext').style.display = 'none';
+    $('msF').value = ''; $('msF').className = ''; $('msMsg').textContent = ''; $('msHints').innerHTML = ''; $('msHint').disabled = false; $('msNext').style.display = 'none';
     table(); draw(); picker();
   }
   function table(){
@@ -268,17 +268,15 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
       const b = y1 - rate * x1;
       H.push(`Find the <b>rate of change</b>: (${fmt(y2)} − ${fmt(y1)}) ÷ (${x2} − ${x1}) = <b>${fmt(rate)}</b> for each +1 in x. Check another pair — is it the same? Then the function is linear.`);
       H.push(`Find the <b>starting value f(0)</b>: work backward from (${x1}, ${fmt(y1)}) by ${x1} step${x1 === 1 ? '' : 's'} of ${fmt(rate)}: ${fmt(y1)} − ${fmt(rate)} × ${x1} = <b>${fmt(b)}</b>.`);
-      H.push(`Put them together: f(x) = (rate)·x + (start) = <b>${fmt(rate)}x ${b < 0 ? '−' : '+'} ${fmt(Math.abs(b))}</b>`);
     } else if (m.name === 'Lawn Squares'){
       H.push('The changes are not equal (4 → 9 is +5, 9 → 25 is +16), so it is <b>nonlinear</b>.');
       H.push('Area of a square = side × side. What do you do to x?');
-      H.push('Try <b>f(x) = x^2</b> (type x^2 for x²).');
     } else {
       H.push('The germs go 3 → 6 → 12: each hour you <b>multiply by 2</b>, not add. Nonlinear!');
       H.push('After x hours you have multiplied by 2 a total of x times: 2 × 2 × … = 2^x.');
-      H.push('Start with 3 germs: <b>f(x) = 3 × 2^x</b> (type 3*2^x).');
     }
     if (hintsUsed < H.length) hintsUsed++;
+    if (hintsUsed >= H.length) $('msHint').disabled = true;
     $('msHints').innerHTML = H.slice(0, hintsUsed).map((h, i) => `<div class="note" style="margin-top:6px;">💡 Hint ${i + 1}: ${h}</div>`).join('');
   }
   $('msGo').onclick = launch;
