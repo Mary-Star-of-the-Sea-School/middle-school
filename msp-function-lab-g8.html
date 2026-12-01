@@ -158,6 +158,16 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
       <div class="tip" style="margin-top:10px;">🧠 <b>Strategy:</b> Start with <b>f(0)</b> (the starting value). Then find how much the output changes for each +1 in x: <b>change in output ÷ change in input</b>. If that change is not the same every time, the function is <b>nonlinear</b> — try x², or something that doubles.</div>
     </div>
   </div>
+  <div id="msSubmitBox" style="margin-top:18px;padding:14px 16px;border:2px solid #059669;border-radius:12px;background:#f0fdf4;">
+    <div style="font-weight:900;font-size:1.1rem;color:#065f46;margin-bottom:4px;">📨 Submit to Dr. Park</div>
+    <div style="font-size:.92rem;color:#475569;margin-bottom:10px;">When you have finished your missions, type your name and class, then click <b>Submit to Dr. Park</b>. An email with your missions, stars and functions opens in your school Gmail — click <b>Send</b> there.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <input id="msName" type="text" placeholder="Your name" autocomplete="name" style="flex:1 1 180px;padding:8px 10px;border:2px solid #94a3b8;border-radius:8px;font-size:1rem;">
+      <input id="msClass" type="text" placeholder="Class (e.g. 8A)" style="flex:0 1 130px;padding:8px 10px;border:2px solid #94a3b8;border-radius:8px;font-size:1rem;">
+      <button type="button" id="msSubmit" style="border:none;background:#059669;color:#fff;border-radius:10px;padding:10px 18px;font-weight:900;font-size:1rem;cursor:pointer;">Submit to Dr. Park</button>
+      <span id="msSubScore" style="font-weight:800;color:#065f46;"></span>
+    </div>
+  </div>
 </div>
 <style>@media (max-width:760px){ .ms-grid{ grid-template-columns:1fr !important; } } .ms-chip{ border:2px solid #db2777;background:#fff;color:#9d174d;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer;font-family:inherit;font-size:.9rem; } .ms-chip.on{ background:#db2777;color:#fff; } .ms-chip .st{ color:#f59e0b;margin-left:4px; } .ms-chip.on .st{ color:#fde68a; } #msF.bad{ border-color:#dc2626; } #msF.good{ border-color:#059669;background:#ecfdf5; }</style>
 <script id="missions-js">
@@ -192,6 +202,28 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
   let cur = 0, hintsUsed = 0, lastFn = null, solved = false;
   let stars = {}; try { stars = JSON.parse(localStorage.getItem('msos-fn-missions') || '{}'); } catch(e) {}
   const save = () => { try { localStorage.setItem('msos-fn-missions', JSON.stringify(stars)); } catch(e) {} };
+  let log = {}; try { log = JSON.parse(localStorage.getItem('msos-fn-missions-log') || '{}'); } catch(e) {}
+  const saveLog = () => { try { localStorage.setItem('msos-fn-missions-log', JSON.stringify(log)); } catch(e) {} };
+  function submitMissions(){
+    const nameEl = $('msName'), classEl = $('msClass');
+    const name = (nameEl.value || '').trim(), cls = (classEl.value || '').trim();
+    if (!name){ alert('Please type your name first, then click Submit again.'); nameEl.focus(); return; }
+    if (!cls){ alert('Please type your class (e.g. 8A) first, then click Submit again.'); classEl.focus(); return; }
+    try { localStorage.setItem('msos-student-name', name); localStorage.setItem('msos-student-class', cls); } catch(e) {}
+    let done = 0, st = 0; const lines = [];
+    M.forEach((m, i) => {
+      const L = log[i];
+      if (L && L.done){ done++; st += L.stars; lines.push(`${i + 1}. ${m.name} — COMPLETE ${'★'.repeat(L.stars)}${'☆'.repeat(3 - L.stars)} (${L.hints} hint${L.hints === 1 ? '' : 's'})\n    f(x) = ${L.f}`); }
+      else if (L) lines.push(`${i + 1}. ${m.name} — not complete\n    last try: f(x) = ${L.f}`);
+      else lines.push(`${i + 1}. ${m.name} — not attempted`);
+    });
+    const scoreLine = `${done} / ${M.length} missions complete · ${st} / ${M.length * 3} stars`;
+    $('msSubScore').textContent = scoreLine;
+    if (done < M.length && !confirm(`You have completed ${done} of ${M.length} missions. Submit anyway?`)) return;
+    const subject = 'Function Missions — ' + name;
+    const body = 'Student: ' + name + '\nClass: ' + cls + '\nScore: ' + scoreLine + '\nSubmitted: ' + new Date().toLocaleString('en-US') + '\n\n' + lines.join('\n') + '\n—\nSubmitted from ' + location.href.split('#')[0];
+    window.open('https://mail.google.com/a/starofthesea.org/?view=cm&fs=1&to=ppark@starofthesea.org&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), '_blank');
+  }
   const fmt = v => { const r = Math.round(v * 1000) / 1000; return String(r).replace('-', '−'); };
   function picker(){
     $('msPick').innerHTML = M.map((m, i) => `<button type="button" class="ms-chip${i === cur ? ' on' : ''}" data-i="${i}">${m.e} ${i + 1}. ${m.name}<span class="st">${'★'.repeat(stars[i] || 0)}</span></button>`).join('');
@@ -247,11 +279,13 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
     const src = $('msF').value.trim(), fn = (typeof compileF === 'function') ? compileF(src) : null;
     if (!fn){ $('msF').className = 'bad'; $('msMsg').innerHTML = '<span style="color:#dc2626">I can’t read that. Use x, numbers, + − × ÷, ^ for powers and ( ). Example: 4x + 20</span>'; return; }
     lastFn = fn; const m = M[cur];
+    if (!(log[cur] && log[cur].done)) { log[cur] = { done:false, f:src, tries:((log[cur] && log[cur].tries) || 0) + 1 }; saveLog(); }
     const hits = m.pts.filter(([x, y]) => Math.abs(fn(x) - y) < 1e-6).length;
     solved = hits === m.pts.length;
     table(); draw();
     if (solved){
       const s = hintsUsed === 0 ? 3 : hintsUsed === 1 ? 2 : 1; stars[cur] = Math.max(stars[cur] || 0, s); save(); picker();
+      const L = log[cur] || {}; if (!L.done || s >= (L.stars || 0)) log[cur] = { done:true, f:src, stars:s, hints:hintsUsed }; saveLog();
       $('msF').className = 'good';
       $('msMsg').innerHTML = `<span style="color:#059669;font-size:1.1rem">🎉 Mission complete! ${'★'.repeat(s)} ${m.lin ? 'Linear function' : 'Nonlinear function'} — every target hit.</span>`;
       $('msNext').style.display = cur < M.length - 1 ? '' : 'none'; chime(); ride();
@@ -284,6 +318,8 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
   $('msHint').onclick = hint;
   $('msClear').onclick = () => { $('msF').value = ''; $('msF').className = ''; lastFn = null; solved = false; $('msMsg').textContent = ''; table(); draw(); $('msF').focus(); };
   $('msNext').onclick = () => load(Math.min(M.length - 1, cur + 1));
+  $('msSubmit').onclick = submitMissions;
+  try { $('msName').value = localStorage.getItem('msos-student-name') || ''; $('msClass').value = localStorage.getItem('msos-student-class') || ''; } catch(e) {}
   load(0);
 })();
 </script>
