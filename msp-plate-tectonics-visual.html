@@ -61,7 +61,7 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
 
 <div class="preset-row">
   <button class="preset" onclick="setPreset(7, 1)">🌺 Pacific Plate (Hawaii): 7 cm/yr</button>
-  <button class="preset" onclick="setPreset(2, 1)">🏔 North American Plate: 2 cm/yr</button>
+  <button class="preset" onclick="setPreset(2.5, 1)">🌍 Mid-Atlantic Ridge: 2.5 cm/yr</button>
   <button class="preset" onclick="setPreset(15, 1)">🌊 East Pacific Rise: 15 cm/yr</button>
   <button class="preset" onclick="setPreset(7, 5)">⏳ 5 million years</button>
 </div>
@@ -72,20 +72,22 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
     <path d="M0,260 Q160,240 320,260 T640,260 L640,360 L0,360 Z" fill="#0369a1" opacity="0.35"/>
     <!-- left plate -->
     <g id="leftPlate">
-      <polygon points="0,60 260,60 240,260 0,260" fill="#78350f" stroke="#451a03" stroke-width="2"/>
-      <text x="90" y="170" font-size="16" font-weight="900" fill="#fff">Plate A</text>
+      <polygon points="0,60 316,60 308,260 0,260" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+      <text x="120" y="160" font-size="22" font-weight="900" fill="#fde68a">←</text>
+      <text x="110" y="190" font-size="16" font-weight="900" fill="#fff">Plate A</text>
     </g>
     <!-- right plate -->
     <g id="rightPlate">
-      <polygon points="380,60 640,60 640,260 400,260" fill="#059669" stroke="#064e3b" stroke-width="2"/>
-      <text x="510" y="170" font-size="16" font-weight="900" fill="#fff">Plate B</text>
+      <polygon points="324,60 640,60 640,260 332,260" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+      <text x="490" y="160" font-size="22" font-weight="900" fill="#bbf7d0">→</text>
+      <text x="460" y="190" font-size="16" font-weight="900" fill="#fff">Plate B</text>
     </g>
     <!-- magma at ridge -->
-    <ellipse id="magma" cx="320" cy="260" rx="30" ry="10" fill="#f97316" opacity="0.8"/>
+    <ellipse id="magma" cx="320" cy="260" rx="8" ry="10" fill="#f97316" opacity="0.8"/>
     <!-- distance markers -->
-    <line id="distLine" x1="260" y1="310" x2="380" y2="310" stroke="#1a2a4a" stroke-width="2"/>
-    <line x1="260" y1="303" x2="260" y2="317" stroke="#1a2a4a" stroke-width="2" id="tickA"/>
-    <line x1="380" y1="303" x2="380" y2="317" stroke="#1a2a4a" stroke-width="2" id="tickB"/>
+    <line id="distLine" x1="320" y1="310" x2="320" y2="310" stroke="#1a2a4a" stroke-width="2"/>
+    <line x1="320" y1="303" x2="320" y2="317" stroke="#1a2a4a" stroke-width="2" id="tickA"/>
+    <line x1="320" y1="303" x2="320" y2="317" stroke="#1a2a4a" stroke-width="2" id="tickB"/>
     <text id="distLabel" x="320" y="335" text-anchor="middle" font-size="13" font-weight="800" fill="#1a2a4a">0 km apart</text>
     <!-- year label -->
     <text x="320" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#1a2a4a" id="yearLabel">Present day</text>
@@ -104,6 +106,7 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
   <div class="value" id="bigDist">7 cm/yr × 1,000,000 yr = 7,000,000 cm = 70 km</div>
 </div>
 
+<div class="tip" style="margin-bottom:10px;">🌍 <strong>What this model shows:</strong> two plates moving <em>apart</em> at a spreading ridge, where magma rises and makes new seafloor — like the Mid-Atlantic Ridge, which has been widening the Atlantic Ocean since Pangea broke up. Not every boundary spreads: at other edges plates collide, or one sinks under another (the Pacific Ocean is slowly shrinking this way). The rate × time math is the same either way.</div>
 <div class="tip">
   💡 <strong>Real Hawaii context:</strong> The Pacific Plate has been sliding northwest over a stationary hot spot at about 7 cm/year for millions of years. That&apos;s why the Hawaiian Islands form a chain — each island was made over the hot spot, then dragged away. <strong>Kauai is about 5 million years old, so it&apos;s roughly 350 km NW of Big Island.</strong> (Set rate = 7, time = 5, and check the readout.)
 </div>
@@ -162,16 +165,16 @@ function update(){
   const offsetPx = Math.min(km / maxKm * 120, 120);
   leftPlate.setAttribute('transform', `translate(${-offsetPx},0)`);
   rightPlate.setAttribute('transform', `translate(${offsetPx},0)`);
-  magma.setAttribute('rx', Math.max(30, offsetPx + 30));
-  distLine.setAttribute('x1', 260 - offsetPx);
-  distLine.setAttribute('x2', 380 + offsetPx);
-  tickA.setAttribute('x1', 260 - offsetPx);
-  tickA.setAttribute('x2', 260 - offsetPx);
-  tickB.setAttribute('x1', 380 + offsetPx);
-  tickB.setAttribute('x2', 380 + offsetPx);
-  distLabel.textContent = km.toFixed(0) + ' km apart';
+  magma.setAttribute('rx', Math.max(8, offsetPx + 8));
+  distLine.setAttribute('x1', 320 - offsetPx);
+  distLine.setAttribute('x2', 320 + offsetPx);
+  tickA.setAttribute('x1', 320 - offsetPx);
+  tickA.setAttribute('x2', 320 - offsetPx);
+  tickB.setAttribute('x1', 320 + offsetPx);
+  tickB.setAttribute('x2', 320 + offsetPx);
+  distLabel.textContent = t === 0 ? '0 km of new seafloor yet' : 'Spread ' + km.toFixed(0) + ' km apart (new seafloor)';
   distLabel.setAttribute('x', 320);
-  yearLabel.textContent = t === 0 ? 'Present day' : t.toFixed(1) + ' million years ago →';
+  yearLabel.textContent = t === 0 ? 'Start: plates meet at a spreading ridge' : 'After ' + t.toFixed(1) + ' million years →';
 }
 
 rate.addEventListener('input', update);
