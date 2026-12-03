@@ -130,7 +130,7 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 <body>
 <div class="container">
 <header>
-  <div class="eyebrow" id="grade-eyebrow">Middle School · Foundations Review</div>
+  <div class="eyebrow" id="grade-eyebrow">Grade 6 · Unit 6 · Foundations Review</div>
   <h1>➗ Fraction Division Worksheet</h1>
   <p class="tagline">Keep, Change, Flip — and understand why.</p>
 <p class="digitally-fillable-note" style="text-align:center; margin-top:8px; font-size:.9rem; color:#64748b;">💡 Type your answers into the boxes, then click <strong>Check Answers</strong> in each section.</p></header><div style="background:#eff6ff; border-left:5px solid #2563eb; padding:10px 14px; border-radius:6px; margin:12px 0; font-size:.94rem; color:#1e3a8a;"><strong>💡 Answer format:</strong> You can write your answer as either an <strong>improper fraction</strong> (like <code>5/4</code>) OR a <strong>mixed number</strong> (like <code>1 1/4</code>). Both are accepted. Just use a space between the whole number and the fraction when writing mixed numbers.</div>
@@ -138,7 +138,7 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 (function(){
   const g = new URLSearchParams(location.search).get('grade');
   if (g && ['6','7','8'].includes(g)) {
-    document.getElementById('grade-eyebrow').textContent = `Grade ${g} · Foundations Review`;
+    document.getElementById('grade-eyebrow').textContent = `Grade ${g}` + ({"6": 6}[g] ? ` · Unit ${{"6": 6}[g]}` : '') + ` · Foundations Review`;
   }
 })();
 </script>
