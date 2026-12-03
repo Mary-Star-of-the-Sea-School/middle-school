@@ -83,12 +83,15 @@ footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; pa
       <text x="460" y="190" font-size="16" font-weight="900" fill="#fff">Plate B</text>
     </g>
     <!-- magma at ridge -->
+    <rect id="newCrust" x="320" y="236" width="0" height="22" fill="#57534e" stroke="#292524" stroke-width="1"/>
+    <text id="crustLabel" x="320" y="230" text-anchor="middle" font-size="11" font-weight="800" fill="#1a2a4a" opacity="0">new seafloor</text>
     <ellipse id="magma" cx="320" cy="260" rx="8" ry="10" fill="#f97316" opacity="0.8"/>
+    <text id="magmaLabel" x="320" y="290" text-anchor="middle" font-size="13" font-weight="900" fill="#c2410c" paint-order="stroke" stroke="#fff" stroke-width="3">▲ Magma</text>
     <!-- distance markers -->
-    <line id="distLine" x1="320" y1="310" x2="320" y2="310" stroke="#1a2a4a" stroke-width="2"/>
-    <line x1="320" y1="303" x2="320" y2="317" stroke="#1a2a4a" stroke-width="2" id="tickA"/>
-    <line x1="320" y1="303" x2="320" y2="317" stroke="#1a2a4a" stroke-width="2" id="tickB"/>
-    <text id="distLabel" x="320" y="335" text-anchor="middle" font-size="13" font-weight="800" fill="#1a2a4a">0 km apart</text>
+    <line id="distLine" x1="320" y1="316" x2="320" y2="316" stroke="#1a2a4a" stroke-width="2"/>
+    <line x1="320" y1="309" x2="320" y2="323" stroke="#1a2a4a" stroke-width="2" id="tickA"/>
+    <line x1="320" y1="309" x2="320" y2="323" stroke="#1a2a4a" stroke-width="2" id="tickB"/>
+    <text id="distLabel" x="320" y="342" text-anchor="middle" font-size="13" font-weight="800" fill="#1a2a4a">0 km apart</text>
     <!-- year label -->
     <text x="320" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#1a2a4a" id="yearLabel">Present day</text>
   </svg>
@@ -166,6 +169,10 @@ function update(){
   leftPlate.setAttribute('transform', `translate(${-offsetPx},0)`);
   rightPlate.setAttribute('transform', `translate(${offsetPx},0)`);
   magma.setAttribute('rx', Math.max(8, offsetPx + 8));
+  const crust = document.getElementById('newCrust'), cl = document.getElementById('crustLabel');
+  const cw = Math.max(0, 2 * offsetPx - 10);
+  crust.setAttribute('x', 320 - cw / 2); crust.setAttribute('width', cw);
+  cl.setAttribute('opacity', cw > 70 ? 1 : 0);
   distLine.setAttribute('x1', 320 - offsetPx);
   distLine.setAttribute('x2', 320 + offsetPx);
   tickA.setAttribute('x1', 320 - offsetPx);
