@@ -105,6 +105,40 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 
 <main>
 <div style="text-align:center; margin:8px 0 4px; font-size:.82rem; color:#0c4a6e; font-style:italic;">📝 Answers auto-save in this browser. <button type="button" onclick="clearAllAnswers()" style="padding:3px 10px; border-radius:5px; border:1px solid #cbd5e1; background:#f1f5f9; color:#64748b; font-weight:700; font-size:.78rem; cursor:pointer; margin-left:6px;">↻ Clear All</button> <span id="save-status"></span></div>
+<!--PRINT-EXTRA-->
+<section class="card" id="print-extra" style="border-top:5px solid #7c3aed;">
+<h2>🖨️ Print Extra Worksheet</h2>
+<p style="margin:4px 0 10px;color:#475569;">Extra paper practice on isolating a variable. Pick a worksheet, then click <strong>Open &amp; Print</strong>.</p>
+<div class="px-tabs" role="tablist">
+  <button type="button" class="px-tab on" data-k="one-step" role="tab">1️⃣ One-Step</button>
+  <button type="button" class="px-tab" data-k="two-step" role="tab">2️⃣ Two-Step</button>
+  <button type="button" class="px-tab" data-k="both-sides" role="tab">↔️ Variables on Both Sides</button>
+</div>
+<div id="px-info" style="margin:10px 0 8px;font-size:.95rem;"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+  <a id="px-open" href="#" target="_blank" rel="noopener" style="background:#7c3aed;color:#fff;text-decoration:none;font-weight:800;padding:9px 18px;border-radius:10px;">🖨️ Open &amp; Print</a>
+</div>
+<iframe id="px-frame" title="Worksheet preview" style="width:100%;height:560px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></iframe>
+<style>.px-tabs{display:flex;gap:8px;flex-wrap:wrap}.px-tab{border:2px solid #7c3aed;background:#fff;color:#5b21b6;border-radius:999px;padding:7px 16px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit}.px-tab.on{background:#7c3aed;color:#fff}@media print{#print-extra{display:none!important}}</style>
+<script>
+(function(){
+  var W = {
+    'one-step':   {file:'msp-rearranging-formulas-g7-extra-one-step.pdf',   info:'<b>One-Step Equations: Isolate the Variable</b> — 32 problems, 3 pages: + and −, × and ÷, mixed practice, and science formulas such as V = IR and F = ma.'},
+    'two-step':   {file:'msp-rearranging-formulas-g7-extra-two-step.pdf',   info:'<b>Two-Step Equations: Isolate the Variable</b> — 32 problems, 3 pages: ax + b = c, x/a + b = c, mixed practice, and formulas such as F = 1.8C + 32.'},
+    'both-sides': {file:'msp-rearranging-formulas-g7-extra-both-sides.pdf', info:'<b>Equations with Variables on Both Sides</b> — 22 problems, 2 pages: ax + b = cx + d, parentheses and decimals, and one / none / infinitely many solutions.'}
+  };
+  function show(k){
+    document.querySelectorAll('#print-extra .px-tab').forEach(function(b){ b.classList.toggle('on', b.dataset.k === k); });
+    document.getElementById('px-info').innerHTML = W[k].info;
+    document.getElementById('px-open').href = W[k].file;
+    document.getElementById('px-frame').src = W[k].file + '#view=FitH';
+  }
+  document.querySelectorAll('#print-extra .px-tab').forEach(function(b){ b.onclick = function(){ show(b.dataset.k); }; });
+  show('one-step');
+})();
+</script>
+</section>
+<!--/PRINT-EXTRA-->
 <section class="card" id="wsec1">
 <h2>1️⃣ Why Rearrange?</h2>
 <div class="intro">Sometimes the variable you want isn't alone. Apply inverse operations just like solving an equation, keeping everything else in symbolic form.</div>
