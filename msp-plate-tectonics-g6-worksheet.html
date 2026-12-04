@@ -147,7 +147,7 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 <div class="intro">Use d = rt logic.</div>
 <h3>Practice:</h3>
 <ol class="qlist">
-<li>Continent A moved 200 km in 4 million years. What is its rate in <strong>cm/yr</strong>? <input class="ans" data-a="5" size="6"> <span class="unit">cm/yr</span><div class="cv-steps" style="margin:6px 0 4px 4px;padding:8px 12px;background:#f8fafc;border-left:4px solid #a855f7;border-radius:6px;font-size:.92rem;line-height:1.7;color:#334155;">Know: rate = distance ÷ time; 1 km = 100,000 cm<br>Step 1 – convert the distance to cm: 200 km × 100,000 = 20,000,000 cm<br>Step 2 – write the time in years: 4 million = 4,000,000 yr<br>Step 3 – divide: 20,000,000 cm ÷ 4,000,000 yr = <b>?</b> cm/yr</div><div class="kh-pair"><div class="khm" data-n="200" data-u="k"></div><div class="bcalc" tabindex="0" aria-label="Calculator"><div class="bc-title">🧮 Calculator</div><div class="bc-disp"><div class="bc-expr"></div><div class="bc-val">0</div></div><div class="bc-keys"><button data-k="C" class="bc-fn">C</button><button data-k="B" class="bc-fn">⌫</button><button data-k="/" class="bc-op">÷</button><button data-k="*" class="bc-op">×</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="-" class="bc-op">−</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="+" class="bc-op">+</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="=" class="bc-eq">=</button><button data-k="0" class="bc-zero">0</button><button data-k="00">00</button><button data-k=".">.</button></div></div></div></li>
+<li>Continent A moved 200 km in 4 million years. What is its rate in <strong>cm/yr</strong>? <input class="ans" data-a="5" size="6"> <span class="unit">cm/yr</span><div class="cv-steps" style="margin:6px 0 4px 4px;padding:8px 12px;background:#f8fafc;border-left:4px solid #a855f7;border-radius:6px;font-size:.92rem;line-height:1.7;color:#334155;">Know: rate = distance ÷ time; 1 km = 100,000 cm<br>Step 1 – convert the distance to cm: 200 km × 100,000 = 20,000,000 cm<br>Step 2 – write the time in years: 4 million = 4,000,000 yr<br>Step 3 – divide: 20,000,000 cm ÷ 4,000,000 yr = <b>?</b> cm/yr</div><div class="kh-pair"><div class="khm" data-n="200" data-u="k"></div><div class="bc-slot"><div class="bcalc" tabindex="0" aria-label="Calculator"><div class="bc-title">🧮 Calculator <button type="button" class="bc-min" data-k="MIN" title="Shrink / expand">–</button></div><div class="bc-disp"><div class="bc-expr"></div><div class="bc-val">0</div></div><div class="bc-keys"><button data-k="C" class="bc-fn">C</button><button data-k="B" class="bc-fn">⌫</button><button data-k="/" class="bc-op">÷</button><button data-k="*" class="bc-op">×</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="-" class="bc-op">−</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="+" class="bc-op">+</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="=" class="bc-eq">=</button><button data-k="0" class="bc-zero">0</button><button data-k="00">00</button><button data-k=".">.</button></div></div></div></div></li>
 <li>At 3 cm/yr, how long does it take to move 60 km? Answer in <strong>millions of years</strong>. <input class="ans" data-a="2" size="6"> <span class="unit">million years</span><div class="cv-steps" style="margin:6px 0 4px 4px;padding:8px 12px;background:#f8fafc;border-left:4px solid #a855f7;border-radius:6px;font-size:.92rem;line-height:1.7;color:#334155;">Know: time = distance ÷ rate; 1 km = 100,000 cm<br>Step 1 – convert the distance to cm: 60 km × 100,000 = 6,000,000 cm<br>Step 2 – divide by the rate: 6,000,000 cm ÷ 3 cm/yr = 2,000,000 yr<br>Step 3 – write in millions: 2,000,000 ÷ 1,000,000 = <b>?</b> million years</div><div class="khm" data-n="60" data-u="k"></div></li>
 <li>Africa and South America are 4,000 km apart and separated at 5 cm/yr. How long ago did they start separating? Answer in <strong>millions of years</strong>. <input class="ans" data-a="80" size="6"> <span class="unit">million years</span><div class="cv-steps" style="margin:6px 0 4px 4px;padding:8px 12px;background:#f8fafc;border-left:4px solid #a855f7;border-radius:6px;font-size:.92rem;line-height:1.7;color:#334155;">Know: time = distance ÷ rate; 1 km = 100,000 cm<br>Step 1 – convert the distance to cm: 4,000 km × 100,000 = 400,000,000 cm<br>Step 2 – divide by the rate: 400,000,000 cm ÷ 5 cm/yr = 80,000,000 yr<br>Step 3 – write in millions: 80,000,000 ÷ 1,000,000 = <b>?</b> million years</div><div class="khm" data-n="4000" data-u="k"></div></li>
 </ol>
@@ -598,6 +598,13 @@ document.addEventListener('keydown', function(e){
 .khm-msg{text-align:center;font-size:.82rem;color:#334155;min-height:1.1rem}
 .khm-mn{font-size:.68rem;color:#a21caf;text-align:center;margin-top:2px}
 @media print{.khm,.bcalc{display:none!important}}
+.bc-slot{flex:0 0 220px;margin:8px 0 6px}
+.bc-slot .bcalc{margin:0}
+.bcalc.bc-float{position:fixed;top:12px;right:12px;width:220px;z-index:9990;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.bc-title{display:flex;justify-content:space-between;align-items:center}
+.bc-min{border:none;background:#334155;color:#e2e8f0;border-radius:5px;width:24px;height:20px;font-weight:900;cursor:pointer;line-height:1}
+.bcalc.bc-mini .bc-disp,.bcalc.bc-mini .bc-keys{display:none}
+.bcalc.bc-mini{width:150px}
 .kh-pair{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
 .kh-pair .khm{flex:1 1 380px}
 .bcalc{flex:0 0 220px;margin:8px 0 6px;background:#1e293b;border-radius:12px;padding:10px;font-family:system-ui,sans-serif;outline:none;box-shadow:0 4px 12px rgba(0,0,0,.15)}
@@ -678,7 +685,12 @@ document.addEventListener('keydown', function(e){
       else{expr+=k}
       show();
     }
-    c.querySelectorAll('button').forEach(function(b){b.type='button';b.addEventListener('click',function(){press(b.dataset.k);c.focus()})});
+    c.querySelectorAll('button').forEach(function(b){b.type='button';b.addEventListener('click',function(){if(b.dataset.k==='MIN'){c.classList.toggle('bc-mini');b.textContent=c.classList.contains('bc-mini')?'+':'–';return}press(b.dataset.k);c.focus()})});
+    var slot=c.parentElement;
+    if(slot&&slot.classList.contains('bc-slot')){
+      var onScroll=function(){var r=slot.getBoundingClientRect();if(!c.classList.contains('bc-float'))slot.style.height=c.offsetHeight+'px';var fl=r.top<12;c.classList.toggle('bc-float',fl)};
+      window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
+    }
     c.addEventListener('keydown',function(e){var k=e.key,m={'Enter':'=','=':'=','Backspace':'B','Escape':'C','x':'*','X':'*'};if(m[k])k=m[k];if(/^[\d.+\-*/=CB]$/.test(k)||k==='C'||k==='B'){e.preventDefault();press(k)}});
     show();
   });
