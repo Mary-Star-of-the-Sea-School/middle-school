@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry Math: Stoichiometry — Grade 8 Worksheet</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1a2a4a;--gold:#FFD100;--gold-deep:#b8860b;--ink:#1f2937;--dim:#64748b;--accent:#c026d3;--accent-deep:#86198f;--accent-soft:#fae8ff;--pos:#059669;--neg:#dc2626}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%);color:var(--ink);min-height:100vh;padding:24px 16px;line-height:1.6}
+.container{max-width:1000px;margin:0 auto}
+header{text-align:center;margin-bottom:20px}
+.eyebrow{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+h1{font-size:2rem;font-weight:900;line-height:1.1;color:var(--navy);margin-bottom:6px}
+.tagline{color:var(--dim);font-size:.98rem;font-style:italic}
+.back-to-unit{display:inline-block;background:var(--gold);color:var(--navy);border:1.5px solid var(--gold-deep);padding:9px 18px;border-radius:8px;font-weight:800;font-size:.92rem;text-decoration:none;margin-bottom:16px;box-shadow:0 2px 6px rgba(184,134,11,0.25);cursor:pointer}
+.back-to-unit:hover{background:var(--gold-deep);color:#fff;transform:translateX(-2px)}
+main{display:flex;flex-direction:column;gap:20px}
+section.card{background:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-top:5px solid var(--accent)}
+section.card h2{color:var(--accent-deep);font-size:1.2rem;font-weight:800;margin-bottom:10px}
+section.card h3{color:var(--navy);font-size:1rem;font-weight:800;margin:12px 0 8px}
+.intro{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-size:.95rem}
+.rule{background:#fef3c7;border-left:5px solid #b8860b;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:.94rem}
+.rule strong{color:#78350f}
+table.rules{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:.98rem}
+table.rules th,table.rules td{border:1.5px solid #94a3b8;padding:8px 12px;text-align:center}
+table.rules th{background:var(--navy);color:#fff;font-weight:800}
+table.rules tr:nth-child(even) td{background:#f8fafc}
+.pos{color:var(--pos);font-weight:800}
+.neg{color:var(--neg);font-weight:800}
+ol.qlist{list-style:none;counter-reset:q;padding:0;margin-top:8px}
+ol.qlist>li{counter-increment:q;position:relative;padding:9px 0 9px 42px;border-bottom:1px dashed #d1d5db}
+ol.qlist>li:last-child{border-bottom:none}
+ol.qlist>li::before{content:counter(q);position:absolute;left:0;top:9px;width:30px;height:30px;background:var(--accent);color:#fff;border-radius:50%;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.answer-line{display:inline-block;min-width:120px;border-bottom:1.5px solid #64748b;margin-left:6px}
+.answer-line-lg{display:inline-block;min-width:200px;border-bottom:1.5px solid #64748b;margin-left:6px}
+.reveal-btn{display:inline-block;background:var(--gold);color:var(--navy);border:1px solid var(--gold-deep);padding:8px 14px;border-radius:6px;font-weight:800;font-size:.9rem;cursor:pointer;margin:6px 0}
+.reveal-btn:hover{background:var(--gold-deep);color:#fff}
+.ak{display:none;background:#ecfccb;border-left:5px solid #65a30d;padding:10px 14px;border-radius:6px;margin:10px 0;font-size:.92rem}
+.ak.open{display:block}
+.ak h4{color:#3f6212;margin-bottom:8px;font-size:.95rem}
+footer{text-align:center;margin-top:24px;color:var(--dim);font-size:.82rem;padding-top:16px;border-top:1px dashed #cbd5e1}
+@media print{body{background:#fff;padding:0} section.card{box-shadow:none;border:1px solid #cbd5e1;page-break-inside:avoid} .reveal-btn{display:none} .ak{display:block} .back-to-unit{display:none}}
+
+/* --- Digital fillable additions --- */
+input.ans {
+  display:inline-block; min-width:110px; max-width:280px;
+  padding:5px 10px; margin-left:6px;
+  border:1.5px solid #94a3b8; border-radius:6px;
+  font-family:inherit; font-size:.98rem; font-weight:700;
+  background:#fff; color:#1f2937;
+  transition:all .15s ease;
+}
+input.ans:focus { outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
+input.ans.correct { background:#dcfce7; border-color:#16a34a; color:#14532d; }
+input.ans.wrong { background:#fee2e2; border-color:#dc2626; color:#7f1d1d; }
+input.ans.nocheck { background:#f8fafc; border-color:#cbd5e1; color:#334155; }
+.check-btn {
+  display:inline-block; background:#2563eb; color:#fff;
+  border:1px solid #1e40af; padding:8px 16px;
+  border-radius:6px; font-weight:800; font-size:.9rem; cursor:pointer;
+  margin:10px 8px 6px 0;
+}
+.check-btn:hover { background:#1e40af; }
+.reset-btn {
+  display:inline-block; background:#f1f5f9; color:#1a2a4a;
+  border:1px solid #cbd5e1; padding:8px 14px;
+  border-radius:6px; font-weight:700; font-size:.88rem; cursor:pointer;
+  margin:10px 4px 6px 0;
+}
+.reset-btn:hover { background:#e2e8f0; }
+.score {
+  display:inline-block; padding:6px 12px; margin-left:6px;
+  font-weight:800; font-size:.95rem; border-radius:6px;
+  background:#f1f5f9; color:#1a2a4a;
+  min-width:120px; text-align:center;
+}
+.score.good { background:#dcfce7; color:#14532d; }
+.score.mid { background:#fef9c3; color:#713f12; }
+.score.low { background:#fee2e2; color:#7f1d1d; }
+.overall-check {
+  background:#fffbeb; border:2px solid #b8860b; border-radius:12px;
+  padding:14px 18px; margin:20px 0 10px; text-align:center;
+}
+.overall-check h3 { color:#78350f; font-size:1.05rem; margin-bottom:8px; font-weight:800; }
+@media print {
+  .check-btn, .reset-btn, .score, .overall-check, .save-toolbar { display:none !important; }
+  input.ans { border:none; border-bottom:1.5px solid #64748b; background:transparent !important; border-radius:0; color:#000 !important; }
+}
+
+
+/* Better rendering for Greek math symbols (π, Σ, etc.) — otherwise Segoe UI renders π like a wavy n */
+@font-face {
+  font-family: 'GreekMath';
+  src: local('Cambria Math'), local('STIX Two Math'), local('Latin Modern Math'), local('Palatino Linotype'), local('Palatino'), local('Georgia'), local('Times New Roman'), local('serif');
+  unicode-range: U+03B1-03C9, U+03D1-03D6, U+03F1, U+03F5;
+}
+body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important; }
+
+</style><style id="mini-calc-style">
+.mcalc{display:inline-block;background:#f1f5f9;border:1.5px solid #94a3b8;border-radius:10px;padding:8px;margin:10px 0 4px;width:220px;vertical-align:top}
+.mcalc-title{font-size:.8rem;font-weight:800;color:#1a2a4a;margin:0 0 6px 2px}
+.mcalc-disp{background:#fff;border:1.5px solid #cbd5e1;border-radius:6px;padding:6px 8px;text-align:right;font:700 1.05rem/1.2 'Segoe UI',Arial,sans-serif;min-height:2.4em;overflow-wrap:anywhere;margin-bottom:6px}
+.mcalc-expr{display:block;font-size:.75rem;color:#64748b;font-weight:600;min-height:1em}
+.mcalc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mcalc-grid button{padding:8px 0;border:1px solid #cbd5e1;border-radius:6px;background:#fff;font-weight:800;font-size:.95rem;cursor:pointer;color:#1f2937}
+.mcalc-grid button:hover{background:#e0f2fe}
+.mcalc-grid button.op{background:#fed7aa;color:#9a3412;border-color:#fdba74}
+.mcalc-grid button.eq{background:#2563eb;color:#fff;border-color:#1e40af}
+.mcalc-grid button.clr{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+@media print{.mcalc{display:none!important}}
+</style>
+<style id="mcalc-kb-css">.mcalc:focus{outline:3px solid #60a5fa;outline-offset:2px}.mcalc:focus-within{outline:3px solid #60a5fa;outline-offset:2px}.mcalc-tip{font-size:.7rem;color:#64748b;margin:6px 2px 0;line-height:1.35}</style></head><body>
+<div class="container">
+<header>
+  <div class="eyebrow">Grade 8 · Unit 10 · Math in Science</div>
+  <h1>⚗️ Chemistry Math: Stoichiometry Worksheet</h1>
+  <p class="tagline">Ratios, proportions, percents, scientific notation and graphs in chemical reactions.</p>
+<p class="digitally-fillable-note" style="text-align:center; margin-top:8px; font-size:.9rem; color:#64748b;">💡 Type your answers into the boxes, then click <strong>Check Answers</strong> in each section.</p></header>
+<a href="msos-math-8.html#unit=functions" class="back-to-unit">← Back to Unit</a>
+
+<main>
+<div style="text-align:center; margin:8px 0 4px; font-size:.82rem; color:#0c4a6e; font-style:italic;">📝 Answers auto-save in this browser. <button type="button" onclick="clearAllAnswers()" style="padding:3px 10px; border-radius:5px; border:1px solid #cbd5e1; background:#f1f5f9; color:#64748b; font-weight:700; font-size:.78rem; cursor:pointer; margin-left:6px;">↻ Clear All</button> <span id="save-status"></span></div>
+<section class="card" id="wsec1">
+<h2>1️⃣ Recipe Ratios (Mole Ratios)</h2>
+<div class="intro">A balanced chemical equation works like a recipe. The big numbers in front (coefficients) tell the ratio of particles that react.</div>
+<div class="rule"><strong>Recipe:</strong> 2 graham crackers + 1 marshmallow + 1 chocolate → 1 s’more<br><strong>Chemistry:</strong> 2H₂ + O₂ → 2H₂O &nbsp; means &nbsp; <strong>2 hydrogen : 1 oxygen : 2 water</strong><br><em>Example:</em> 6 O₂ molecules need 2 × 6 = <strong>12 H₂</strong> and make 2 × 6 = <strong>12 H₂O</strong>. Scale every part of the ratio by the same number.</div>
+<h3>Practice:</h3>
+<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;"><div style="flex:1 1 380px;min-width:0;"><ol class="qlist">
+<li>You have 12 graham crackers and plenty of marshmallows and chocolate. How many s’mores can you make? <input class="ans" data-a="6" size="6"></li>
+<li>2H₂ + O₂ → 2H₂O. With 10 O₂ molecules (and plenty of H₂), how many H₂O molecules are made? <input class="ans" data-a="20" size="6"></li>
+<li>In the same reaction, how many H₂ molecules react with 10 O₂ molecules? <input class="ans" data-a="20" size="6"></li>
+<li>N₂ + 3H₂ → 2NH₃ (ammonia). With 12 H₂ molecules (and plenty of N₂), how many NH₃ molecules are made? <input class="ans" data-a="8" size="6"></li>
+</ol></div>
+<div class="mcalc" id="mcalc1" style="position:sticky;top:12px;margin-top:4px;flex:0 0 220px" data-expr=""><div class="mcalc-title">🧮 Calculator</div><div class="mcalc-disp"><span class="mcalc-expr"></span><span class="mcalc-val">0</span></div><div class="mcalc-grid"><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="BS">⌫</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="/">÷</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="*">×</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="-">−</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button><button type="button" class="op" data-k="+">+</button></div></div>
+</div>
+<button class="check-btn" onclick="checkSection('wsec1')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec1')">↺ Clear</button><span class="score" id="score-wsec1">—</span> <button class="reveal-btn" onclick="toggle('ak1')">Show / Hide Answer Key</button>
+<div id="ak1" class="ak"><h4>Answer Key — Section 1</h4>(1) 12 ÷ 2 = 6 &nbsp; (2) 1 : 2 → 10 × 2 = 20 &nbsp; (3) 2 : 1 → 10 × 2 = 20 &nbsp; (4) 3 : 2 → 12 ÷ 3 × 2 = 8</div>
+</section>
+
+<section class="card" id="wsec2">
+<h2>2️⃣ Proportions with Mass</h2>
+<div class="intro">Chemists measure in grams. Masses in a reaction stay in the same ratio, so you can solve with a proportion.</div>
+<div class="rule"><strong>Water:</strong> 4 g H₂ + 32 g O₂ → 36 g H₂O<br><strong>Law of Conservation of Mass:</strong> total mass before = total mass after (4 + 32 = 36).<br><em>Example:</em> How much water from 2 g H₂? &nbsp; 4/36 = 2/x → 4x = 72 → x = <strong>18 g</strong></div>
+<h3>Practice:</h3>
+<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;"><div style="flex:1 1 380px;min-width:0;"><ol class="qlist">
+<li>4 g of H₂ makes 36 g of water. How many grams of water does 10 g of H₂ make? <input class="ans" data-a="90" size="6"> g</li>
+<li>How many grams of O₂ react with 10 g of H₂? (Use 4 g H₂ : 32 g O₂.) <input class="ans" data-a="80" size="6"> g</li>
+<li>Check with conservation of mass: 10 g H₂ + your O₂ answer = ? g of water <input class="ans" data-a="90" size="6"> g</li>
+<li>Baking soda + vinegar: 84 g of baking soda gives off 44 g of CO₂ gas. How much CO₂ comes from 21 g of baking soda? <input class="ans" data-a="11" size="6"> g</li>
+</ol></div>
+<div class="mcalc" id="mcalc2" style="position:sticky;top:12px;margin-top:4px;flex:0 0 220px" data-expr=""><div class="mcalc-title">🧮 Calculator</div><div class="mcalc-disp"><span class="mcalc-expr"></span><span class="mcalc-val">0</span></div><div class="mcalc-grid"><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="BS">⌫</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="/">÷</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="*">×</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="-">−</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button><button type="button" class="op" data-k="+">+</button></div></div>
+</div>
+<button class="check-btn" onclick="checkSection('wsec2')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec2')">↺ Clear</button><span class="score" id="score-wsec2">—</span> <button class="reveal-btn" onclick="toggle('ak1')">Show / Hide Answer Key</button>
+<div id="ak2" class="ak"><h4>Answer Key — Section 2</h4>(1) 4/36 = 10/x → x = 90 &nbsp; (2) 4/32 = 10/x → x = 80 &nbsp; (3) 10 + 80 = 90 ✓ &nbsp; (4) 21 is ¼ of 84 → ¼ × 44 = 11</div>
+</section>
+
+<section class="card" id="wsec3">
+<h2>3️⃣ Percents in Chemistry</h2>
+<div class="intro">Percent composition tells what part of a compound’s mass comes from each element. Percent yield compares what you actually got to what you predicted.</div>
+<div class="rule"><strong>Percent composition</strong> = (mass of element ÷ mass of compound) × 100<br><strong>Percent yield</strong> = (actual amount ÷ predicted amount) × 100<br><em>Example:</em> 18 g of water contains 2 g of hydrogen and 16 g of oxygen. Predicted 50 g of product, got 40 g → 40/50 × 100 = <strong>80%</strong> yield.</div>
+<h3>Practice:</h3>
+<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;"><div style="flex:1 1 380px;min-width:0;"><ol class="qlist">
+<li>What percent of water’s mass is hydrogen? (2 g out of 18 g, round to the nearest tenth) <input class="ans" data-a="11.1|11.11" size="6"> %</li>
+<li>What percent of water’s mass is oxygen? (16 g out of 18 g, round to the nearest tenth) <input class="ans" data-a="88.9|88.89" size="6"> %</li>
+<li>A lab predicts 44 g of CO₂ but collects 33 g. Percent yield = <input class="ans" data-a="75" size="6"> %</li>
+<li>A reaction should make 90 g of water. The percent yield is 80%. How many grams were actually made? <input class="ans" data-a="72" size="6"> g</li>
+</ol></div>
+<div class="mcalc" id="mcalc3" style="position:sticky;top:12px;margin-top:4px;flex:0 0 220px" data-expr=""><div class="mcalc-title">🧮 Calculator</div><div class="mcalc-disp"><span class="mcalc-expr"></span><span class="mcalc-val">0</span></div><div class="mcalc-grid"><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="BS">⌫</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="/">÷</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="*">×</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="-">−</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button><button type="button" class="op" data-k="+">+</button></div></div>
+</div>
+<button class="check-btn" onclick="checkSection('wsec3')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec3')">↺ Clear</button><span class="score" id="score-wsec3">—</span> <button class="reveal-btn" onclick="toggle('ak1')">Show / Hide Answer Key</button>
+<div id="ak3" class="ak"><h4>Answer Key — Section 3</h4>(1) 2/18 × 100 ≈ 11.1% &nbsp; (2) 16/18 × 100 ≈ 88.9% &nbsp; (3) 33/44 × 100 = 75% &nbsp; (4) 0.80 × 90 = 72</div>
+</section>
+
+<section class="card" id="wsec4">
+<h2>4️⃣ Scientific Notation and the Mole</h2>
+<div class="intro">Atoms and molecules are so tiny that chemists count them in huge groups called moles.</div>
+<div class="rule"><strong>1 mole = 6.02 × 10²³ particles</strong> (Avogadro’s number)<br><em>Example:</em> 3 moles = 3 × 6.02 × 10²³ = 18.06 × 10²³ = <strong>1.806 × 10²⁴</strong> particles (move the decimal so the first number is between 1 and 10).</div>
+<h3>Practice:</h3>
+<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;"><div style="flex:1 1 380px;min-width:0;"><ol class="qlist">
+<li>How many molecules are in 2 moles of water? <input class="ans" data-a="1.204" size="6"> × 10<sup><input class="ans" data-a="24" size="3"></sup></li>
+<li>How many moles is 3.01 × 10²³ molecules? <input class="ans" data-a="0.5|1/2" size="6"> mol</li>
+<li>One water molecule has a mass of about 3 × 10⁻²³ g. What is the mass of 1 × 10⁶ water molecules? <input class="ans" data-a="3" size="6"> × 10<sup><input class="ans" data-a="-17" size="3"></sup> g</li>
+</ol></div>
+<div class="mcalc" id="mcalc4" style="position:sticky;top:12px;margin-top:4px;flex:0 0 220px" data-expr=""><div class="mcalc-title">🧮 Calculator</div><div class="mcalc-disp"><span class="mcalc-expr"></span><span class="mcalc-val">0</span></div><div class="mcalc-grid"><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="BS">⌫</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="/">÷</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="*">×</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="-">−</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button><button type="button" class="op" data-k="+">+</button></div></div>
+</div>
+<button class="check-btn" onclick="checkSection('wsec4')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec4')">↺ Clear</button><span class="score" id="score-wsec4">—</span> <button class="reveal-btn" onclick="toggle('ak1')">Show / Hide Answer Key</button>
+<div id="ak4" class="ak"><h4>Answer Key — Section 4</h4>(1) 2 × 6.02 × 10²³ = 12.04 × 10²³ = 1.204 × 10²⁴ &nbsp; (2) 3.01 ÷ 6.02 = 0.5 mol &nbsp; (3) 3 × 10⁻²³ × 10⁶ = 3 × 10⁻¹⁷ g</div>
+</section>
+
+<section class="card" id="wsec5">
+<h2>5️⃣ Graphing a Reaction: The Limiting Reactant</h2>
+<div class="intro">A class adds more and more baking soda to the same cup of vinegar and measures the CO₂ gas made.</div>
+<div class="rule"><table style="border-collapse:collapse;margin:6px 0;font-size:.92rem"><tr><th style="border:1px solid #cbd5e1;padding:3px 10px;background:#f1f5f9">Baking soda (g)</th><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">0</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">2</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">4</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">6</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">8</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">10</td></tr><tr><th style="border:1px solid #cbd5e1;padding:3px 10px;background:#f1f5f9">CO₂ made (g)</th><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">0</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">1</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">2</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">3</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">3</td><td style="border:1px solid #cbd5e1;padding:3px 10px;text-align:center">3</td></tr></table><svg viewBox="0 0 380 250" width="380" style="max-width:100%;height:auto;display:block;margin:8px 0;background:#fff;border:1px solid #e2e8f0;border-radius:8px" role="img" aria-label="Graph of grams of CO2 versus grams of baking soda: rises in a straight line from 0 to 3 grams at 6 grams of baking soda, then stays flat at 3 grams"><line x1="78" y1="190" x2="78" y2="30" stroke="#e2e8f0"/><line x1="106" y1="190" x2="106" y2="30" stroke="#e2e8f0"/><line x1="134" y1="190" x2="134" y2="30" stroke="#e2e8f0"/><line x1="162" y1="190" x2="162" y2="30" stroke="#e2e8f0"/><line x1="190" y1="190" x2="190" y2="30" stroke="#e2e8f0"/><line x1="218" y1="190" x2="218" y2="30" stroke="#e2e8f0"/><line x1="246" y1="190" x2="246" y2="30" stroke="#e2e8f0"/><line x1="274" y1="190" x2="274" y2="30" stroke="#e2e8f0"/><line x1="302" y1="190" x2="302" y2="30" stroke="#e2e8f0"/><line x1="330" y1="190" x2="330" y2="30" stroke="#e2e8f0"/><line x1="50" y1="150" x2="330" y2="150" stroke="#e2e8f0"/><line x1="50" y1="110" x2="330" y2="110" stroke="#e2e8f0"/><line x1="50" y1="70" x2="330" y2="70" stroke="#e2e8f0"/><line x1="50" y1="30" x2="330" y2="30" stroke="#e2e8f0"/><line x1="50" y1="190" x2="330" y2="190" stroke="#334155" stroke-width="1.5"/><line x1="50" y1="190" x2="50" y2="24" stroke="#334155" stroke-width="1.5"/><text x="50" y="206" font-size="11" text-anchor="middle" fill="#334155">0</text><text x="106" y="206" font-size="11" text-anchor="middle" fill="#334155">2</text><text x="162" y="206" font-size="11" text-anchor="middle" fill="#334155">4</text><text x="218" y="206" font-size="11" text-anchor="middle" fill="#334155">6</text><text x="274" y="206" font-size="11" text-anchor="middle" fill="#334155">8</text><text x="330" y="206" font-size="11" text-anchor="middle" fill="#334155">10</text><text x="42" y="194" font-size="11" text-anchor="end" fill="#334155">0</text><text x="42" y="154" font-size="11" text-anchor="end" fill="#334155">1</text><text x="42" y="114" font-size="11" text-anchor="end" fill="#334155">2</text><text x="42" y="74" font-size="11" text-anchor="end" fill="#334155">3</text><text x="42" y="34" font-size="11" text-anchor="end" fill="#334155">4</text><polyline points="50,190 106,150 162,110 218,70 274,70 330,70" fill="none" stroke="#c026d3" stroke-width="3"/><circle cx="50" cy="190" r="4" fill="#c026d3"/><circle cx="106" cy="150" r="4" fill="#c026d3"/><circle cx="162" cy="110" r="4" fill="#c026d3"/><circle cx="218" cy="70" r="4" fill="#c026d3"/><circle cx="274" cy="70" r="4" fill="#c026d3"/><circle cx="330" cy="70" r="4" fill="#c026d3"/><text x="190.0" y="224" font-size="12" font-weight="700" text-anchor="middle" fill="#1a2a4a">Baking soda added (g)</text><text x="14" y="110.0" font-size="12" font-weight="700" text-anchor="middle" fill="#1a2a4a" transform="rotate(-90 14 110.0)">CO₂ made (g)</text></svg>While there is enough vinegar, CO₂ grows in a straight line through the origin (a proportional relationship, y = kx). When the vinegar is used up, adding baking soda makes no more gas. The reactant that runs out first is the <strong>limiting reactant</strong>.</div>
+<h3>Practice:</h3>
+<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;"><div style="flex:1 1 380px;min-width:0;"><ol class="qlist">
+<li>What is the slope of the rising part of the graph (grams of CO₂ per gram of baking soda)? <input class="ans" data-a="0.5|1/2" size="6"></li>
+<li>Write the rising part as y = kx. What is k? <input class="ans" data-a="0.5|1/2" size="6"></li>
+<li>At how many grams of baking soda does the graph level off? <input class="ans" data-a="6" size="6"> g</li>
+<li>Which reactant runs out first (the limiting reactant): baking soda or vinegar? <input class="ans" data-a="vinegar|the vinegar" size="10"></li>
+</ol></div>
+<div class="mcalc" id="mcalc5" style="position:sticky;top:12px;margin-top:4px;flex:0 0 220px" data-expr=""><div class="mcalc-title">🧮 Calculator</div><div class="mcalc-disp"><span class="mcalc-expr"></span><span class="mcalc-val">0</span></div><div class="mcalc-grid"><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="BS">⌫</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="/">÷</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="*">×</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="-">−</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button><button type="button" class="op" data-k="+">+</button></div></div>
+</div>
+<button class="check-btn" onclick="checkSection('wsec5')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec5')">↺ Clear</button><span class="score" id="score-wsec5">—</span> <button class="reveal-btn" onclick="toggle('ak1')">Show / Hide Answer Key</button>
+<div id="ak5" class="ak"><h4>Answer Key — Section 5</h4>(1) rise/run = 1/2 = 0.5 &nbsp; (2) y = 0.5x &nbsp; (3) 6 g (CO₂ stops at 3 g) &nbsp; (4) vinegar — after 6 g, more baking soda makes no more CO₂</div>
+</section>
+
+<!--WS-SUBMIT-->
+<section class="card" id="ws-submit" style="border-top:5px solid #059669;">
+<h2>📨 Submit to Dr. Park</h2>
+<p style="margin:6px 0 10px;color:#475569;">When you have finished every section, type your name and class, then click <strong>Submit to Dr. Park</strong>. Your answers are checked and an email to Dr. Park opens in your school Gmail. Click <strong>Send</strong> there.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+<label style="font-weight:800;color:#1a2a4a;">Name <input id="ws-student-name" type="text" autocomplete="off" placeholder="First and last name" style="padding:7px 10px;border:2px solid #94a3b8;border-radius:6px;font-size:1rem;min-width:220px;"></label>
+<label style="font-weight:800;color:#1a2a4a;">Class <input id="ws-student-class" type="text" autocomplete="off" placeholder="e.g. 7A" style="padding:7px 10px;border:2px solid #94a3b8;border-radius:6px;font-size:1rem;width:90px;"></label>
+</div>
+<button type="button" onclick="msosSubmitWorksheet()" style="background:#059669;color:#fff;border:2px solid #047857;border-radius:8px;padding:10px 22px;font-weight:900;font-size:1.05rem;cursor:pointer;">📨 Submit to Dr. Park</button>
+<div id="ws-submit-score" style="margin-top:10px;font-weight:800;color:#1a2a4a;"></div>
+</section>
+<script>
+(function(){ try { var n = localStorage.getItem('msos-student-name'), c = localStorage.getItem('msos-student-class');
+  if (n) document.getElementById('ws-student-name').value = n; if (c) document.getElementById('ws-student-class').value = c; } catch(e){} })();
+function msosSubmitWorksheet(){
+  var nameEl = document.getElementById('ws-student-name'), classEl = document.getElementById('ws-student-class');
+  var name = (nameEl.value || '').trim(), cls = (classEl.value || '').trim();
+  if (!name){ alert('Please type your name first, then click Submit again.'); nameEl.focus(); return; }
+  if (!cls){ alert('Please type your class (e.g. 7A) first, then click Submit again.'); classEl.focus(); return; }
+  try { localStorage.setItem('msos-student-name', name); localStorage.setItem('msos-student-class', cls); } catch(e){}
+  var sections = Array.prototype.filter.call(document.querySelectorAll('section.card'), function(s){ return s.id && s.id !== 'ws-submit' && s.querySelector('input.ans'); });
+  var tc = 0, tt = 0, blanks = 0, out = [];
+  sections.forEach(function(sec){
+    var r = (typeof checkSection === 'function') ? (checkSection(sec.id) || {}) : {};
+    tc += r.correct || 0; tt += (r.checkable || r.total || 0);
+    var h = sec.querySelector('h2'); out.push('== ' + (h ? h.textContent.trim() : sec.id) + (r.total != null ? '  (' + (r.correct||0) + '/' + (r.checkable || r.total) + ')' : '') + ' ==');
+    var qn = 0;
+    sec.querySelectorAll('li').forEach(function(li){
+      var ins = li.querySelectorAll(':scope > input.ans, :scope > * input.ans'); if (!ins.length) return;
+      qn++;
+      var clone = li.cloneNode(true); clone.querySelectorAll('input, svg, button, .ak, script, style').forEach(function(n){ n.remove(); });
+      var q = clone.textContent.trim().replace(/\s+/g, ' ').slice(0, 90);
+      var ans = Array.prototype.map.call(ins, function(inp){
+        var v = (inp.value || '').trim(); if (!v) blanks++;
+        var m = inp.classList.contains('correct') ? ' ✓' : (inp.classList.contains('wrong') ? ' ✗ (correct: ' + (inp.dataset.a || '').split('|')[0] + ')' : '');
+        return (v || '(blank)') + m; }).join('  |  ');
+      out.push(qn + '. ' + q + '\n    Answer: ' + ans);
+    });
+    out.push('');
+  });
+  var pct = tt ? Math.round(100 * tc / tt) : 0;
+  var scoreLine = tc + ' / ' + tt + ' (' + pct + '%)';
+  document.getElementById('ws-submit-score').textContent = 'Score: ' + scoreLine + (blanks ? ' · ' + blanks + ' blank' : '');
+  if (blanks && !confirm('You have ' + blanks + ' blank answer' + (blanks > 1 ? 's' : '') + '. Submit anyway?')) return;
+  var title = ((document.querySelector('h1') || {}).textContent || document.title || 'Worksheet').replace(/^[^A-Za-z0-9]+/, '').trim();
+  var subject = title + ' — Worksheet — ' + name;
+  var body = 'Student: ' + name + '\nClass: ' + cls + '\nScore: ' + scoreLine + '\nSubmitted: ' + new Date().toLocaleString('en-US') + '\n\n' + out.join('\n') + '\n—\nSubmitted from ' + location.href.split('#')[0];
+  var url = 'https://mail.google.com/a/starofthesea.org/?view=cm&fs=1&to=ppark@starofthesea.org&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  if (url.length > 7800){ body = body.slice(0, Math.max(500, body.length - (url.length - 7800) / 3)) + '\n…(trimmed)'; url = 'https://mail.google.com/a/starofthesea.org/?view=cm&fs=1&to=ppark@starofthesea.org&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
+  window.open(url, '_blank');
+}
+</script>
+<!--/WS-SUBMIT-->
+</main>
+<footer>Mary, Star of the Sea School · Middle School Math · Grade 8 · Chemistry Math · Dr. Park</footer>
+</div>
+<script>function toggle(id){document.getElementById(id).classList.toggle('open')}</script>
+<script>
+
+// --- Digital fillable check logic (auto-injected) ---
+function normalizeAns(s){s=String(s||'').trim().toLowerCase();if(!s)return'';
+  s = s.replace(/√\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/g, function(m, n){ return Number(Math.sqrt(Number(n)).toPrecision(10)).toString(); });
+  s = s.replace(/sqrt\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/gi, function(m, n){ return Number(Math.sqrt(Number(n)).toPrecision(10)).toString(); });
+  var __SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,function(m){var out='^';for(var i=0;i<m.length;i++)out+=(__SUP[m[i]]||m[i]);return out;});
+  s = s.replace(/\s+/g,'').replace(/,/g,'').replace(/\$/g,'').replace(/%/g,'').replace(/−/g,'-').replace(/×/g,'*').replace(/·/g,'*');
+  s = s.replace(/(\d)x(?=\d|-?\d)/g,'$1*');
+  s = s.replace(/\*10\^(-?\d+)/g,'e$1').replace(/(^|[^\d\w])10\^(-?\d+)/g,'$11e$2');
+  return s;}
+function toNumber(s){const c=normalizeAns(s);if(!c)return null;
+  const f=c.match(/^(-?\d+(\.\d+)?)\/(-?\d+(\.\d+)?)$/);if(f)return Number(f[1])/Number(f[3]);
+  const pw=c.match(/^(-?\d+(?:\.\d+)?)\^(-?\d+(?:\.\d+)?)$/);if(pw)return Math.pow(Number(pw[1]),Number(pw[2]));
+  const ipw=c.match(/^1\/(-?\d+(?:\.\d+)?)\^(-?\d+(?:\.\d+)?)$/);if(ipw){const v=Math.pow(Number(ipw[1]),Number(ipw[2]));return v!==0?1/v:null;}
+  const n=Number(c);return isFinite(n)?n:null;}
+function isCorrect(student, expected) {
+  if (!expected) return null; // uncheckable
+  const ns = toNumber(student);
+  const ne = toNumber(expected);
+  if (ns !== null && ne !== null) {
+    if (Math.abs(ne) < 1e-12) return Math.abs(ns) < 1e-9;
+    return Math.abs(ns - ne) / Math.abs(ne) < 5e-3;
+  }
+  return normalizeAns(student) === normalizeAns(expected);
+}
+function checkSection(id) {
+  const sec = document.getElementById(id);
+  if (!sec) return {correct:0, total:0, checkable:0};
+  let correct = 0, total = 0, checkable = 0;
+  sec.querySelectorAll('input.ans').forEach(inp => {
+    total++;
+    const expected = inp.dataset.a || '';
+    if (!expected) { inp.classList.add('nocheck'); return; }
+    checkable++;
+    const student = inp.value;
+    if (!student.trim()) {
+      inp.classList.remove('correct','wrong');
+      return;
+    }
+    const ok = isCorrect(student, expected);
+    inp.classList.toggle('correct', ok === true);
+    inp.classList.toggle('wrong', ok === false);
+    if (ok === true) correct++;
+  });
+  const scoreEl = document.getElementById('score-' + id);
+  if (scoreEl) {
+    const denom = checkable || total;
+    const pct = denom ? Math.round(100 * correct / denom) : 0;
+    scoreEl.textContent = `${correct} / ${denom}  (${pct}%)`;
+    scoreEl.classList.remove('good','mid','low');
+    if (pct >= 90) scoreEl.classList.add('good');
+    else if (pct >= 70) scoreEl.classList.add('mid');
+    else scoreEl.classList.add('low');
+  }
+  return {correct, total, checkable};
+}
+function resetSection(id) {
+  const sec = document.getElementById(id);
+  if (!sec) return;
+  sec.querySelectorAll('input.ans').forEach(inp => {
+    inp.value = '';
+    inp.classList.remove('correct','wrong');
+  });
+  const scoreEl = document.getElementById('score-' + id);
+  if (scoreEl) {
+    scoreEl.textContent = '—';
+    scoreEl.classList.remove('good','mid','low');
+  }
+}
+function checkAllWorksheet() {
+  let correct = 0, total = 0;
+  document.querySelectorAll('section.card[id^="wsec"]').forEach(sec => {
+    const r = checkSection(sec.id);
+    correct += r.correct; total += r.checkable;
+  });
+  const scoreEl = document.getElementById('score-total');
+  if (scoreEl) {
+    const pct = total ? Math.round(100 * correct / total) : 0;
+    scoreEl.textContent = `${correct} / ${total}  (${pct}%)`;
+    scoreEl.classList.remove('good','mid','low');
+    if (pct >= 90) scoreEl.classList.add('good');
+    else if (pct >= 70) scoreEl.classList.add('mid');
+    else scoreEl.classList.add('low');
+    scoreEl.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('ans')) {
+    e.preventDefault();
+    var scope = e.target.closest('section') || document;   // stay inside this section
+    var inputs = Array.from(scope.querySelectorAll('input.ans, input.free'));
+    var i = inputs.indexOf(e.target);
+    if (i >= 0 && i < inputs.length - 1) inputs[i+1].focus(); else e.target.blur();
+  }
+});
+
+</script>
+<script>
+/* MSOS-LENIENT-GRADING v5: accept plain numbers without units, and equivalent number formats (.5 = 0.50 = 1/2, 10×10^4 = 10*10^4 = 1e5). */
+(function(){
+  if (typeof window.isCorrect !== 'function' || window.__msosLenient) return;
+  window.__msosLenient = true;
+  var ORIG = window.isCorrect;
+  var SUP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':''};
+  var MULT = {thousand:1e3, million:1e6, billion:1e9, trillion:1e12};
+  var U1 = /^[mglLsWJAVNC]$/;
+  var U2 = /^(cm|mm|km|kg|mg|ml|dl|kl|ft|in|yd|mi|lb|oz|hr|yr|hz|au|nm|kw|wh|pt|qt|ly|ms|mw|kn|kj|cc|mo|wk|mv|ma|ev)$/i;
+  function parse(raw){
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return null;
+    s = s.replace(/[⁰¹²³⁴-⁹⁻⁺]+/g, function(m){ var o='^'; for (var i=0;i<m.length;i++) o += SUP[m[i]]; return o; });
+    s = s.replace(/[≈~]/g,'').replace(/^\s*(approx\.?|about)\s*/i,'').replace(/\s*approx\.?\s*$/i,'').trim();
+    var v, rest, mm = s.match(/^([+\-−]?)\s*\$?\s*(\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) {
+      v = (Number(mm[2]) + Number(mm[3]) / Number(mm[4])) * (mm[1] && mm[1] !== '+' ? -1 : 1);
+      rest = mm[5];
+    } else {
+      var t = s.replace(/[\s,$%]/g,'').replace(/[−–]/g,'-').replace(/[×·✕]/g,'*');
+      t = t.replace(/(\d)[xX](?=\d)/g,'$1*');
+      t = t.replace(/\*10\^\(?([+-]?\d+)\)?/g,'e$1').replace(/^10\^\(?([+-]?\d+)\)?/,'1e$1');
+      var m = t.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(?:\/(\d+\.?\d*|\.\d+)(?![\d.]))?(.*)$/);
+      if (!m) return null;
+      v = Number(m[1]) / (m[2] ? Number(m[2]) : 1);
+      rest = m[3];
+    }
+    if (!isFinite(v)) return null;
+    rest = String(rest).replace(/\s+/g,'').replace(/[✓°Ωω¢]/g,'').replace(/[).,;:!]+$/,'');
+    var base = v, lw = rest.toLowerCase();
+    for (var k in MULT) { if (lw.indexOf(k) === 0) { v = v * MULT[k]; rest = rest.slice(k.length); break; } }
+    return {v:v, base:base, rest:rest, spaced:/\d\s+[A-Za-z\u00b5\u00b0\u03a9]/.test(s)};
+  }
+  function unitOK(rest, strict, spaced){
+    if (!rest) return true;
+    if (/[0-9]/.test(rest.replace(/\^?-?[23](?=\/|$)/g,''))) return false;
+    var pieces = rest.replace(/\bper\b/ig,'/').split('/');
+    for (var i=0;i<pieces.length;i++){
+      var p = pieces[i].replace(/\^?-?[23]$/,'');
+      if (p === '') continue;
+      if (!/^[A-Za-zµ][A-Za-zµ'\-]*$/.test(p)) return false;
+      if (p.length === 1) { if (!(strict ? (U1.test(p) && (i > 0 || spaced)) : /^[mglswjavnc]$/i.test(p))) return false; }
+      else if (p.length === 2) { if (!U2.test(p)) return false; }
+    }
+    return true;
+  }
+  function isTimes(r){ return /^(\*|times?)$/i.test(r); }
+  function close(a,b){ if (Math.abs(b) < 1e-12) return Math.abs(a) < 1e-9; return Math.abs(a-b)/Math.abs(b) < 5e-3; }
+  function tnorm(x){ return String(x == null ? '' : x).toLowerCase().replace(/[\s,$%]+/g,'').replace(/[\u2212\u2013]/g,'-').replace(/[\u00d7\u00b7]/g,'*').replace(/\.+$/,''); }
+  function ineq(x){
+    var t = String(x == null ? '' : x).toLowerCase().replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/\s+/g,'')
+      .replace(/[\u2212\u2013]/g,'-').replace(/>=|=>/g,'\u2265').replace(/<=|=</g,'\u2264');
+    var m = t.match(/^([a-z])(<|>|\u2264|\u2265)([+-]?(?:\d+\.?\d*|\.\d+)(?:\/\d+)?)$/);
+    var flip = {'<':'>','>':'<','\u2264':'\u2265','\u2265':'\u2264'};
+    if (!m) { var r = t.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:\/\d+)?)(<|>|\u2264|\u2265)([a-z])$/); if (!r) return null; m = [null, r[3], flip[r[2]], r[1]]; }
+    var p = m[3].split('/'), v = Number(p[0]) / (p[1] ? Number(p[1]) : 1);
+    return isFinite(v) ? {v:m[1], op:m[2], n:v} : null;
+  }
+  function extra(user, exp){
+    var list0 = Array.isArray(exp) ? exp : [exp], list = [];
+    for (var q=0;q<list0.length;q++){ var s0 = String(list0[q] == null ? '' : list0[q]); list.push(s0); if (s0.indexOf('|') >= 0) list = list.concat(s0.split('|')); }
+    var uN = tnorm(user), uI = ineq(user);
+    if (uI) { for (var q3=0;q3<list.length;q3++){ var eI = ineq(list[q3]); if (eI && eI.v===uI.v && eI.op===uI.op && Math.abs(eI.n-uI.n) < 1e-9) return true; } }
+    for (var q2=0;q2<list.length;q2++){ if (list[q2].indexOf('|') < 0 && uN && uN === tnorm(list[q2])) return true; }
+    var dropLhs = function(t){ return t.replace(/^(?:sa|area|surfacearea|[a-z])=(?!=)/,''); }, uD = dropLhs(uN);
+    var lhs = {}, hasLhs = false; for (var q5=0;q5<list.length;q5++){ var t5 = tnorm(list[q5]); if (/^[a-z]=(?!=)/.test(t5)) { lhs[t5[0]] = 1; hasLhs = true; } }
+    var lhsOk = !(/^[a-z]=(?!=)/.test(uN) && hasLhs && !lhs[uN[0]]);
+    for (var q4=0;q4<list.length;q4++){ if (lhsOk && list[q4].indexOf('|') < 0 && uD && uD === dropLhs(tnorm(list[q4]))) return true; }
+    var uTxt = String(user||'').trim().toLowerCase().replace(/\s+/g,' ');
+    var u = parse(user) || parse(String(user||'').replace(/^\s*(?:SA|sa|Area|area|[A-Za-z])\s*=\s*/,''));
+    for (var i=0;i<list.length;i++){
+      var e = String(list[i] == null ? '' : list[i]);
+      if (!e.trim()) continue;
+      var arrow = e.split('→');
+      if (arrow.length > 1) {
+        var w = (arrow[1].match(/[A-Za-z][A-Za-z'\-]{2,}/) || [])[0];
+        if (w && (uTxt === w.toLowerCase() || uTxt.indexOf(w.toLowerCase() + ' ') === 0)) return true;
+      }
+      if (!u) continue;
+      var segs = [e].concat(e.split(/→|≈|;|\s+or\s+/i));
+      for (var j=0;j<segs.length;j++){
+        var p = parse(segs[j]);
+        if (!p) continue;
+        var pTimes = isTimes(p.rest);
+        if (!pTimes && !unitOK(p.rest, true, p.spaced)) continue;
+        var uOK = unitOK(u.rest, false) || (pTimes && (isTimes(u.rest) || /^x$/i.test(u.rest)));
+        if (!uOK) continue;
+        if (close(u.v, p.v) || (p.base !== p.v && close(u.v, p.base))) return true;
+      }
+    }
+    return false;
+  }
+  window.__msosLenientExtra = extra;
+  function isList(x){ var t = String(x == null ? '' : x); return /\d\s*,\s*[-\u2212(]?\d/.test(t) && !/^\s*\$?-?\d{1,3}(,\d{3})+(\.\d+)?\s*[a-zA-Z%\u00b0\u00d7\u00b2\u00b3\/]*\s*$/.test(t); }
+  function items(x){ return String(x).split(/[,;]/).map(function(p){ return p.replace(/[()\[\]]/g,'').trim(); }); }
+  function itemEq(a,b){ if (tnorm(a) === tnorm(b)) return true; var pa = parse(a), pb = parse(b); return !!(pa && pb && close(pa.v, pb.v) && unitOK(pa.rest,false) && unitOK(pb.rest,false)); }
+  function listEq(user, exp){
+    var alts = [].concat(exp).reduce(function(acc, x){ return acc.concat(String(x == null ? '' : x).split('|')); }, []);
+    var u = items(user);
+    for (var i=0;i<alts.length;i++){ var a = items(alts[i]); if (a.length !== u.length) continue; var ok = true; for (var j=0;j<a.length;j++){ if (!itemEq(u[j], a[j])) { ok = false; break; } } if (ok) return true; }
+    return false;
+  }
+  window.isCorrect = function(s, e){
+    if (!(e == null || e === '' || (Array.isArray(e) && !e.length)) && String(s == null ? '' : s).trim()) {
+      var anyList = isList(s) || [].concat(e).some(function(x){ return String(x).split('|').some(isList); });
+      if (anyList) { try { return listEq(s, e); } catch(_) {} }
+    }
+    var r = ORIG.apply(this, arguments);
+    if (r === true) return r;
+    if (e == null || e === '' || (Array.isArray(e) && !e.length)) return r;
+    try { if (extra(s, e)) return true; } catch(_) {}
+    return r;
+  };
+})();
+</script>
+
+<script>
+
+// ==== Auto-save + Save/Load Answers ====
+(function(){
+  function storageKey() {
+    return 'msp-ws-' + (location.pathname.split('/').pop() || 'unknown');
+  }
+  function topicFileName() {
+    var base = (location.pathname.split('/').pop() || 'worksheet.html');
+    base = base.replace(/^msp-/, '').replace(/\.html$/, '');
+    return base + '.json';
+  }
+  function allAnswerNodes() {
+    return Array.from(document.querySelectorAll('input.ans, input.free, textarea.free, main input[type="text"]'));
+  }
+  function snapshot() {
+    var out = {};
+    allAnswerNodes().forEach(function(n, i){
+      var key = n.id || ('idx_' + i);
+      out[key] = n.value || '';
+    });
+    return out;
+  }
+  function restore(data) {
+    if (!data) return 0;
+    var nodes = allAnswerNodes();
+    var count = 0;
+    nodes.forEach(function(n){ if (n.id && data[n.id] != null) { n.value = data[n.id]; count++; } });
+    nodes.forEach(function(n, i){ var k = 'idx_' + i; if (!n.id && data[k] != null) { n.value = data[k]; count++; } });
+    return count;
+  }
+  function autoSave() {
+    try {
+      localStorage.setItem(storageKey(), JSON.stringify(snapshot()));
+      showStatus('Auto-saved ' + new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}));
+    } catch(e){}
+  }
+  function showStatus(msg) {
+    var el = document.getElementById('save-status');
+    if (el) el.textContent = msg;
+  }
+  window.saveAnswersToFile = function() {
+    var data = snapshot();
+    data.__savedAt = new Date().toISOString();
+    data.__pageTitle = document.title;
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = topicFileName();
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 0);
+    showStatus('Downloaded ' + topicFileName());
+  };
+  window.loadAnswersFromFile = function(evt) {
+    var f = evt.target.files && evt.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        var data = JSON.parse(e.target.result);
+        var n = restore(data);
+        autoSave();
+        showStatus('Loaded ' + n + ' answers from ' + f.name);
+      } catch(err) {
+        showStatus('Could not load file: ' + err.message);
+      }
+    };
+    reader.readAsText(f);
+    evt.target.value = '';
+  };
+  window.clearAllAnswers = function() {
+    if (!confirm('Clear all your answers on this worksheet? This cannot be undone.')) return;
+    allAnswerNodes().forEach(function(n){ n.value = ''; n.classList.remove('correct','wrong'); });
+    try { localStorage.removeItem(storageKey()); } catch(e){}
+    document.querySelectorAll('.correction-label').forEach(function(n){ n.remove(); });
+    document.querySelectorAll('.score').forEach(function(s){ s.textContent = '—'; s.classList.remove('good','mid','low'); });
+    showStatus('All answers cleared');
+  };
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      var raw = localStorage.getItem(storageKey());
+      if (raw) {
+        var n = restore(JSON.parse(raw));
+        if (n) showStatus('Restored ' + n + ' saved answers');
+      }
+    } catch(e){}
+    var t;
+    document.addEventListener('input', function(e) {
+      if (e.target && (e.target.classList.contains('ans') || e.target.classList.contains('free') || e.target.tagName === 'TEXTAREA' || e.target.type === 'text')) {
+        clearTimeout(t);
+        t = setTimeout(autoSave, 400);
+      }
+    });
+  });
+})();
+
+</script>
+<!--NO-AUTOFILL--><script>(function(){function f(){document.querySelectorAll('input.ans, input[id^="ans"]').forEach(function(i){if(i.dataset.noaf)return;i.dataset.noaf='1';i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('autocapitalize','off');i.setAttribute('spellcheck','false');i.setAttribute('name','ans-'+Math.random().toString(36).slice(2,10));});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();try{new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script><!--/NO-AUTOFILL-->
+<script id="mini-calc-js">
+(function(){
+  var SYM={'*':'×','/':'÷','-':'−','+':'+'};
+  function show(c){var e=c.dataset.expr||''; c.querySelector('.mcalc-val').textContent=e===''?'0':e.replace(/[*\/\-+]/g,function(m){return ' '+SYM[m]+' ';});}
+  function evaluate(str){ // safe parser: + - * / ( ) and decimals
+    var t=str.match(/\d*\.?\d+|[()+\-*\/]/g)||[], i=0;
+    function peek(){return t[i];} function next(){return t[i++];}
+    function factor(){var k=next(); if(k==='-')return -factor(); if(k==='+')return factor(); if(k==='('){var v=expr(); if(next()!==')')throw 0; return v;} var n=parseFloat(k); if(isNaN(n))throw 0; return n;}
+    function term(){var v=factor(); while(peek()==='*'||peek()==='/'){var o=next(),r=factor(); if(o==='/'&&r===0)throw 'div0'; v=o==='*'?v*r:v/r;} return v;}
+    function expr(){var v=term(); while(peek()==='+'||peek()==='-'){var o=next(),r=term(); v=o==='+'?v+r:v-r;} return v;}
+    var v=expr(); if(i<t.length)throw 0; return v;
+  }
+  function fmt(v){var r=Math.round(v*1e10)/1e10; return String(r);}
+  function press(c,k){
+    var e=c.dataset.expr||'', ex=c.querySelector('.mcalc-expr');
+    if(c.dataset.done==='1'){ if(/[0-9.(]/.test(k)){e='';} ex.textContent=''; c.dataset.done=''; }
+    if(k==='C'){e='';ex.textContent='';}
+    else if(k==='BS'){e=e.slice(0,-1);}
+    else if(k==='='){ if(!e)return; try{var v=evaluate(e); ex.textContent=c.querySelector('.mcalc-val').textContent+' ='; e=fmt(v); c.dataset.done='1';}catch(err){ex.textContent=(err==='div0'?'Cannot divide by 0':'Check your entry'); return;} }
+    else if(/[*\/+]/.test(k)){ if(e===''&&k!=='-')return; if(/[*\/+\-]$/.test(e))e=e.slice(0,-1); e+=k; }
+    else if(k==='-'){ if(/[*\/+\-]$/.test(e)&&!/[*\/]$/.test(e))e=e.slice(0,-1); e+=k; }
+    else if(k==='.'){ var last=(e.match(/[\d.]*$/)||[''])[0]; if(last.indexOf('.')>=0)return; e+=(last===''?'0.':'.'); }
+    else { e+=k; }
+    c.dataset.expr=e; show(c);
+  }
+  document.addEventListener('click',function(ev){var c=ev.target.closest&&ev.target.closest('.mcalc'); if(!c)return; try{c.focus({preventScroll:true});}catch(_){c.focus();} var b=ev.target.closest('.mcalc button'); if(b)press(c,b.dataset.k);});
+  function prep(){document.querySelectorAll('.mcalc').forEach(function(c){ if(c.dataset.kb)return; c.dataset.kb='1'; c.setAttribute('tabindex','0'); if(!c.querySelector('.mcalc-tip')){var t=document.createElement('div'); t.className='mcalc-tip'; t.innerHTML='⌨️ Click here, then type numbers on your keyboard. <b>Enter</b> = equals.'; c.appendChild(t);} });}
+  prep(); document.addEventListener('DOMContentLoaded',prep);
+  document.addEventListener('keydown',function(ev){var c=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.mcalc'); if(!c)return; var k=ev.key; var map={'Enter':'=','Backspace':'BS','Delete':'C','Escape':'C','x':'*','X':'*','×':'*','÷':'/'}; k=map[k]||k; if(/^[0-9.()+\-*\/=]$/.test(k)||k==='BS'||k==='C'){ev.preventDefault(); press(c,k);}});
+})();
+</script>
+<!--CHECK-ONE-->
+<style id="check-one-style">
+.one-check-fb{display:inline-block;margin-left:6px;font-weight:800;font-size:.85rem;vertical-align:middle}
+.one-check-fb.ok{color:#15803d}.one-check-fb.no{color:#b91c1c}
+@media print{.one-check-fb{display:none!important}}
+</style>
+<script>
+(function(){
+  function graded(){ return (new URLSearchParams(location.search).get('mode')||'').toLowerCase()==='graded'; }
+  function expected(inp){
+    if (inp.classList.contains('ans')) return inp.dataset.a || '';
+    var m = /^ans(\d+)$/.exec(inp.id||''); if (!m) return '';
+    try { var q = QUESTIONS[+m[1]]; return q ? q.ans : ''; } catch(e){ return ''; }
+  }
+  function test(val, exp){
+    try {
+      if (Array.isArray(exp)) { for (var k=0;k<exp.length;k++){ if (isCorrect(val, exp[k])===true) return true; } return isCorrect(val, exp)===true; }
+      return isCorrect(val, exp)===true;
+    } catch(e){ return false; }
+  }
+  function check(inp){
+    var place=inp, u=inp.nextElementSibling;
+    if (u && u.classList.contains('unit')) place=u;
+    var fb=place.nextElementSibling;
+    if (!fb || !fb.classList.contains('one-check-fb')) { fb=document.createElement('span'); fb.className='one-check-fb'; place.insertAdjacentElement('afterend', fb); }
+    if (!inp.value.trim()) { fb.textContent=''; return; }
+    var ok=test(inp.value, expected(inp));
+    inp.classList.toggle('correct', ok); inp.classList.toggle('wrong', !ok);
+    var card=inp.closest('.q-card'); if (card){ card.classList.toggle('correct', ok); card.classList.toggle('wrong', !ok); }
+    fb.className='one-check-fb '+(ok?'ok':'no');
+    fb.textContent= ok ? '✓ Correct!' : '✗ Try again';
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key!=='Enter' || graded()) return;
+    var t=e.target;
+    if (!t || t.tagName!=='INPUT') return;
+    if (!(t.classList.contains('ans') || /^ans\d+$/.test(t.id||''))) return;
+    if (!expected(t)) return;
+    e.preventDefault(); check(t);
+  }, true);
+  document.addEventListener('input', function(e){
+    var t=e.target; if (!t || t.tagName!=='INPUT') return;
+    var place=t, u=t.nextElementSibling; if (u && u.classList && u.classList.contains('unit')) place=u;
+    var fb=place.nextElementSibling; if (fb && fb.classList.contains('one-check-fb')) fb.textContent='';
+  }, true);
+  function clean(){ document.querySelectorAll('.one-check-btn').forEach(function(n){n.remove();}); if (graded()) document.querySelectorAll('.one-check-fb').forEach(function(n){n.remove();}); }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', clean); else clean();
+})();
+</script>
+<!--/CHECK-ONE-->
+</body></html>
