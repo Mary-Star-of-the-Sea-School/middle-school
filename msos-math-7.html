@@ -4162,6 +4162,34 @@ const SSAT_BANK = {
   {q:'Find the sum of the three consecutive integers 25, 26, 27.',choices:['52','75','76','78','80'],correct:3,exp:'25 + 26 + 27 = 78.'},
   {q:'An item costs $80. With 15% sales tax, the total is __.',choices:['$83','$88','$90','$92','$95'],correct:3,exp:'80 · 1.15 = 92.'},
   {q:'Twice a number plus 8 equals 22. Find the number.',choices:['5','6','7','8','10'],correct:2,exp:'2x + 8 = 22 → 2x = 14 → x = 7.'}
+],
+'rearranging-formulas': [
+  {"q": "Solve: 3x + 7 = 22", "choices": ["3", "5", "7", "9⅔", "15"], "correct": 1, "exp": "Subtract 7: 3x = 15. Divide by 3: x = 5."},
+  {"q": "Solve: 5x − 4 = 2x + 11", "choices": ["1", "3", "5", "7", "15"], "correct": 2, "exp": "Subtract 2x from both sides: 3x − 4 = 11. Add 4: 3x = 15. Divide by 3: x = 5."},
+  {"q": "Solve: 2(x + 3) = 4x − 8", "choices": ["−1", "1", "5", "7", "11"], "correct": 3, "exp": "Distribute: 2x + 6 = 4x − 8. Subtract 2x: 6 = 2x − 8. Add 8: 14 = 2x, so x = 7."},
+  {"q": "The density formula is D = m ÷ V. Which formula solves for mass, m?", "choices": ["m = D ÷ V", "m = V ÷ D", "m = D × V", "m = D + V", "m = D − V"], "correct": 2, "exp": "Multiply both sides by V to undo the division: m = D × V."},
+  {"q": "A metal block has a density of 2.5 g/cm³ and a volume of 12 cm³. What is its mass?", "choices": ["4.8 g", "9.5 g", "14.5 g", "30 g", "48 g"], "correct": 3, "exp": "m = D × V = 2.5 × 12 = 30 g."},
+  {"q": "A rock has a mass of 54 g and a density of 2.7 g/mL. What is its volume?", "choices": ["2 mL", "20 mL", "51.3 mL", "56.7 mL", "145.8 mL"], "correct": 1, "exp": "V = m ÷ D = 54 ÷ 2.7 = 20 mL."},
+  {"q": "Speed is v = d ÷ t. Which formula solves for time, t?", "choices": ["t = v × d", "t = d ÷ v", "t = v ÷ d", "t = d − v", "t = d + v"], "correct": 1, "exp": "Multiply both sides by t: v × t = d. Then divide by v: t = d ÷ v."},
+  {"q": "A train travels 180 km at 60 km/h. How long does the trip take?", "choices": ["0.3 h", "2 h", "3 h", "120 h", "10,800 h"], "correct": 2, "exp": "t = d ÷ v = 180 ÷ 60 = 3 hours."},
+  {"q": "The perimeter of a rectangle is P = 2l + 2w. Which formula solves for l?", "choices": ["l = P − 2w", "l = (P − 2w) ÷ 2", "l = P ÷ 2 − w ÷ 2", "l = 2P − w", "l = (P + 2w) ÷ 2"], "correct": 1, "exp": "Subtract 2w: P − 2w = 2l. Divide by 2: l = (P − 2w) ÷ 2."},
+  {"q": "Using F = 1.8C + 32, what Celsius temperature equals 77°F?", "choices": ["13.9°C", "25°C", "42.8°C", "45°C", "170.6°C"], "correct": 1, "exp": "77 = 1.8C + 32. Subtract 32: 45 = 1.8C. Divide by 1.8: C = 25°C."},
+  {"q": "Phone Plan A costs $20 plus $5 per GB. Plan B costs $35 plus $2 per GB. For how many GB do the plans cost the same?", "choices": ["3", "5", "7", "11", "15"], "correct": 1, "exp": "20 + 5g = 35 + 2g. Subtract 2g: 20 + 3g = 35. Subtract 20: 3g = 15, so g = 5 GB."},
+  {"q": "The area of a rectangle is A = lw. A rectangle has area 84 cm² and length 12 cm. What is its width?", "choices": ["6 cm", "7 cm", "36 cm", "72 cm", "1,008 cm"], "correct": 1, "exp": "w = A ÷ l = 84 ÷ 12 = 7 cm."}
+],
+'surface-area-volume-ratio': [
+  {"q": "What is the surface area of a cube with 2 cm edges?", "choices": ["8 cm²", "12 cm²", "16 cm²", "24 cm²", "48 cm²"], "correct": 3, "exp": "A cube has 6 square faces. Each face is 2 × 2 = 4 cm², so SA = 6 × 4 = 24 cm²."},
+  {"q": "What is the volume of a cube with 3 cm edges?", "choices": ["9 cm³", "18 cm³", "27 cm³", "54 cm³", "81 cm³"], "correct": 2, "exp": "V = s × s × s = 3 × 3 × 3 = 27 cm³."},
+  {"q": "What is the surface area to volume ratio (SA:V) of a cube with 1 cm edges?", "choices": ["1 : 1", "1 : 6", "3 : 1", "6 : 1", "12 : 1"], "correct": 3, "exp": "SA = 6 × 1 = 6 cm², V = 1 cm³, so SA:V = 6 : 1."},
+  {"q": "What is the SA:V ratio of a cube with 3 cm edges?", "choices": ["1 : 2", "1 : 1", "2 : 1", "3 : 1", "6 : 1"], "correct": 2, "exp": "SA = 6 × 9 = 54 cm², V = 27 cm³. 54 : 27 = 2 : 1."},
+  {"q": "As a cube gets larger, what happens to its SA:V ratio?", "choices": ["It increases", "It decreases", "It stays the same", "It doubles each time", "It becomes negative"], "correct": 1, "exp": "Volume grows faster (by the cube) than surface area (by the square), so the ratio gets smaller."},
+  {"q": "For a cube, SA:V = 6 ÷ s. For what edge length s is the ratio exactly 1 : 1?", "choices": ["1 cm", "3 cm", "6 cm", "12 cm", "36 cm"], "correct": 2, "exp": "6 ÷ s = 1 when s = 6. Check: SA = 6 × 36 = 216, V = 216."},
+  {"q": "If the edge of a cube is doubled, what happens to its surface area and volume?", "choices": ["Both double", "SA doubles, V quadruples", "SA × 4, V × 8", "SA × 8, V × 4", "Both × 4"], "correct": 2, "exp": "Surface area depends on s², so it grows 2² = 4 times. Volume depends on s³, so it grows 2³ = 8 times."},
+  {"q": "A 4 cm cube is cut into eight 2 cm cubes. How does the total surface area change?", "choices": ["It stays 96 cm²", "It halves to 48 cm²", "It doubles to 192 cm²", "It grows to 384 cm²", "It shrinks to 24 cm²"], "correct": 2, "exp": "Before: 6 × 16 = 96 cm². After: 8 cubes × 24 cm² = 192 cm². Same volume, twice the surface."},
+  {"q": "Why are most cells very small?", "choices": ["Small cells use less energy to divide", "A small cell has a large SA:V ratio, so materials can move in and out fast enough", "Large cells cannot hold DNA", "Small cells are lighter", "The cell wall stops growth"], "correct": 1, "exp": "Food, oxygen and wastes pass through the cell surface. A small cell has lots of surface for its volume, so it can supply its whole inside."},
+  {"q": "A rectangular prism measures 2 cm × 3 cm × 4 cm. What is its SA:V ratio?", "choices": ["13 : 12", "13 : 6", "2 : 1", "24 : 52", "6 : 1"], "correct": 1, "exp": "SA = 2(2×3 + 2×4 + 3×4) = 2(6 + 8 + 12) = 52 cm². V = 24 cm³. 52 : 24 = 13 : 6."},
+  {"q": "An elephant’s large, thin ears help it most by…", "choices": ["storing water", "adding surface area to release body heat", "increasing its volume", "hearing low sounds only", "reducing its SA:V ratio"], "correct": 1, "exp": "A large animal has a small SA:V ratio, so it holds heat. Big thin ears add surface area to lose heat."},
+  {"q": "For a sphere, SA:V = 3 ÷ r. How many times greater is the SA:V ratio of a cell with radius 1 μm than a cell with radius 10 μm?", "choices": ["1/10 as much", "2 times", "3 times", "10 times", "100 times"], "correct": 3, "exp": "3 ÷ 1 = 3 and 3 ÷ 10 = 0.3. 3 ÷ 0.3 = 10 times greater."}
 ]
 };
 
