@@ -158,11 +158,11 @@ body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Ta
 <h3>Practice:</h3>
 <ol class="qlist">
 <li>A triangle-shaped leaf has base 10 cm and height 5 cm. What is its area? <input class="ans" data-a="25" size="5"> square cm</li>
-<li>The round piko (center) of a design has a radius of 2 inches. Using π ≈ 3.14, what is its area? <input class="ans" data-a="12.56" size="7"> square inches</li>
-<li>Stitching goes all the way around a circle 2 inches across. Using π ≈ 3.14, how long is the stitching? <input class="ans" data-a="6.28" size="6"> inches</li>
+<li>The round piko (center) of a design has a radius of 2 inches. Use area = 3.14 × radius × radius. What is its area? <input class="ans" data-a="12.56" size="7"> square inches</li>
+<li>Stitching goes all the way around a circle 2 inches across. Use distance around = 3.14 × the distance across. How long is the stitching? <input class="ans" data-a="6.28" size="6"> inches</li>
 </ol>
 <button class="check-btn" onclick="checkSection('wsec3')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec3')">↺ Clear</button><span class="score" id="score-wsec3">—</span> <button class="reveal-btn" onclick="toggle('ak3')">Show / Hide Answer Key</button>
-<div id="ak3" class="ak"><h4>Answer Key — Section 3</h4><ol><li><strong>25.</strong> ½ × 10 × 5 = 25.</li><li><strong>12.56.</strong> A = πr² = 3.14 × 2² = 12.56.</li><li><strong>6.28.</strong> C = πd = 3.14 × 2 = 6.28.</li></ol></div>
+<div id="ak3" class="ak"><h4>Answer Key — Section 3</h4><ol><li><strong>25.</strong> ½ × 10 × 5 = 25.</li><li><strong>12.56.</strong> 3.14 × 2 × 2 = 12.56.</li><li><strong>6.28.</strong> 3.14 × 2 = 6.28.</li></ol></div>
 </section>
 </main>
 <footer>Mary, Star of the Sea School · Elective · Area of an Appliqué · Dr. Park</footer>
