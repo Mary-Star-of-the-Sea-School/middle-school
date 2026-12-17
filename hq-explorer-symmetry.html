@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symmetry Spinner — Visual Explorer</title>
+<style>
+:root { --navy:#1a2a4a; --gold:#b8860b; --green:#059669; --red:#dc2626; --purple:#7c3aed; --blue:#0369a1; --orange:#ea580c; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Tahoma, sans-serif; background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%); color:#1f2937; min-height:100vh; padding:20px 14px; line-height:1.55; }
+.container { max-width:1000px; margin:0 auto; }
+header { text-align:center; margin-bottom:20px; }
+.eyebrow { display:inline-block; background:var(--navy); color:#fff; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; padding:5px 14px; border-radius:999px; margin-bottom:10px; }
+h1 { font-size:1.9rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.tagline { color:#64748b; font-size:1rem; font-style:italic; }
+.back-link { display:inline-block; background:#FFD100; color:var(--navy); border:1.5px solid var(--gold); padding:9px 18px; border-radius:8px; text-decoration:none; font-weight:800; font-size:.9rem; margin-bottom:14px; }
+.back-link:hover { background:var(--gold); color:#fff; }
+.big-idea { background:linear-gradient(120deg,#fef3c7,#fef08a); border:2px solid var(--gold); border-radius:10px; padding:14px 18px; margin:16px 0; color:#78350f; }
+.card { background:#fff; border-radius:14px; padding:22px 26px; box-shadow:0 4px 14px rgba(0,0,0,0.08); margin:22px 0; border-top:5px solid var(--blue); }
+.card h2 { font-size:1.35rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.problem-text { background:#f1f5f9; padding:12px 16px; border-left:4px solid var(--navy); border-radius:6px; margin:12px 0 16px; }
+.controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; background:#f8fafc; padding:14px 16px; border:1px solid #cbd5e1; border-radius:8px; margin:12px 0; justify-content:center; }
+.controls label { font-weight:700; color:var(--navy); display:flex; align-items:center; gap:6px; }
+.controls input[type=number], .controls select, .controls input[type=text] { padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.95rem; width:90px; }
+.controls select { width:auto; }
+.controls input[type=range] { width:170px; }
+.controls button, .vbtn { padding:8px 14px; border-radius:8px; border:1.5px solid #1e40af; background:#2563eb; color:#fff; font-weight:800; cursor:pointer; font-family:inherit; font-size:.92rem; }
+.controls button.alt, .vbtn.alt { background:#f1f5f9; color:var(--navy); border-color:#cbd5e1; }
+.stage { display:flex; justify-content:center; margin:10px 0; overflow-x:auto; }
+.stage svg { max-width:100%; height:auto; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; }
+.readout { text-align:center; font-size:1.3rem; font-weight:900; color:var(--navy); margin:12px 0; }
+.readout small { display:block; font-size:.92rem; font-weight:700; color:#475569; margin-top:4px; }
+.tip { background:#eff6ff; border-left:4px solid var(--blue); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.94rem; }
+.steps { background:#f0fdf4; border-left:4px solid var(--green); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.95rem; font-family:Consolas,'Courier New',monospace; white-space:pre-wrap; }
+table.vt { border-collapse:collapse; margin:10px auto; font-size:.95rem; background:#fff; }
+table.vt th { background:var(--navy); color:#fff; padding:8px 12px; }
+table.vt td { padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-weight:700; }
+footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; padding-top:16px; border-top:1px dashed #cbd5e1; }
+</style>
+<style>.qlist .wsvis{display:inline-block;margin:8px 12px 6px 0;vertical-align:top}</style>
+</head>
+<body>
+<div class="container">
+<a href="msos-elective-hawaiian-quilts.html" class="back-link">← Course Home</a>
+<header>
+  <div class="eyebrow">Elective · Visual Explorer</div>
+  <h1>🔄 Symmetry Spinner</h1>
+  <p class="tagline">Spin a quilt design and find every position where it matches itself.</p>
+</header>
+<div class="big-idea"><strong>The big idea:</strong> The <strong>order</strong> of rotational symmetry is how many times a design matches itself in one full turn. The smallest matching turn is 360° ÷ order.</div>
+<section class="card">
+<h2>🎯 Try It: Spin to Match</h2>
+<div class="controls"><label>Design <select id="spD" onchange="spDraw()"><option value="ulu,4,1">ʻulu (eighths)</option><option value="kalo,3,1">kalo, 3 pairs</option><option value="petal,5,1">5-petal flower</option><option value="fern,6,1">fern, 6 pairs</option><option value="swirl,4,0">pinwheel (4 swirls)</option><option value="swirl,3,0">pinwheel (3 swirls)</option><option value="petal,8,1">8-petal flower</option></select></label>
+<label>Turn <input type="range" id="spA" min="0" max="360" value="0" oninput="spDraw()"><span id="spAv"></span>°</label><label><input type="checkbox" id="spL" onchange="spDraw()"> show mirror lines</label><button class="alt" onclick="spShow=!spShow;spDraw()">Reveal answer</button></div>
+<div class="stage"><svg id="spSvg" viewBox="0 0 320 320" width="320" height="320"></svg></div><div class="readout" id="spRead"></div>
+</section>
+<footer>Mary, Star of the Sea School · Elective · Hawaiian Quilt Patterns &amp; Geometry · Dr. Park</footer>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function $(id){return document.getElementById(id);}
+function fmt(n,d){if(d==null)d=6;const r=Math.round(n*Math.pow(10,d))/Math.pow(10,d);return r.toLocaleString('en-US',{maximumFractionDigits:d});}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t;}return a;}
+
+const MOT2={"ulu": "M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z", "kalo": "M90.0,0.0 L89.0,5.2 L86.0,10.0 L81.2,14.1 L74.9,17.2 L67.5,18.8 L60.0,18.6 L53.3,16.7 L48.5,13.3 L46.0,9.3 L45.6,5.5 L46.2,2.5 L46.5,0.0 L46.2,-2.5 L45.6,-5.5 L46.0,-9.3 L48.5,-13.3 L53.3,-16.7 L60.0,-18.6 L67.5,-18.8 L74.9,-17.2 L81.2,-14.1 L86.0,-10.0 L89.0,-5.2 L90.0,-0.0 Z M12,-2.5 L36,-2.5 L36,2.5 L12,2.5 Z", "fern": "M20,-2 L96,-1 L96,1 L20,2 Z M30,1 L36,14.0 L39,11.0 L34,1 Z M30,-1 L36,-14.0 L39,-11.0 L34,-1 Z M41,1 L47,12.4 L50,9.4 L45,1 Z M41,-1 L47,-12.4 L50,-9.4 L45,-1 Z M52,1 L58,10.8 L61,7.800000000000001 L56,1 Z M52,-1 L58,-10.8 L61,-7.800000000000001 L56,-1 Z M63,1 L69,9.2 L72,6.199999999999999 L67,1 Z M63,-1 L69,-9.2 L72,-6.199999999999999 L67,-1 Z M74,1 L80,7.6 L83,4.6 L78,1 Z M74,-1 L80,-7.6 L83,-4.6 L78,-1 Z M85,1 L91,6.0 L94,3.0 L89,1 Z M85,-1 L91,-6.0 L94,-3.0 L89,-1 Z", "petal": "M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z", "swirl": "M14,-4 C30,-34 70,-46 98,-26 C84,-28 66,-24 52,-12 C44,-5 34,6 14,6 Z"};let spShow=false;
+function spDraw(){const [m,ns,mi]=$('spD').value.split(',');const n=+ns,mir=mi==='1',a=+$('spA').value;$('spAv').textContent=a;const tilt=mir?180/n/2:0;
+ let p='';for(let k=0;k<n;k++){p+=`<path d="${MOT2[m]}" transform="rotate(${360*k/n+tilt})"/>`;if(mir)p+=`<path d="${MOT2[m]}" transform="rotate(${360*k/n}) scale(1,-1) rotate(${tilt})"/>`;}p+='<circle r="16"/>';
+ let s=`<rect x="4" y="4" width="312" height="312" rx="8" fill="#fffbeb" stroke="#a16207" stroke-width="2"/><g transform="translate(160,160) scale(1.25,-1.25)"><g fill="#d6d3d1">${p}</g><g fill="#b91c1c" fill-opacity=".8" transform="rotate(${a})">${p}</g>`;
+ if($('spL').checked&&mir)for(let k=0;k<n;k++){const t=Math.PI*k/n;s+=`<line x1="${-125*Math.cos(t)}" y1="${-125*Math.sin(t)}" x2="${125*Math.cos(t)}" y2="${125*Math.sin(t)}" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="5 4"/>`;}
+ s+='</g>';$('spSvg').innerHTML=s;const step=360/n;const match=a%360===0||Math.abs(a/step-Math.round(a/step))<1e-6;
+ $('spRead').innerHTML=(match&&a>0&&a<360?`✅ Match at ${a}°!`:a===0||a===360?'Start position':'No match: the gray and red do not line up')+`<small>${spShow?`Order ${n}: matches every ${Math.round(step*10)/10}° · ${mir?n:0} line${mir&&n>1?'s':''} of symmetry`:'Slide the turn. Count the matches before 360°. Press “Reveal answer” to check.'}</small>`;}
+spDraw();
+</script>
+</body></html>

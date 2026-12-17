@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scale &amp;amp; Echo Lab — Visual Explorer</title>
+<style>
+:root { --navy:#1a2a4a; --gold:#b8860b; --green:#059669; --red:#dc2626; --purple:#7c3aed; --blue:#0369a1; --orange:#ea580c; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Tahoma, sans-serif; background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%); color:#1f2937; min-height:100vh; padding:20px 14px; line-height:1.55; }
+.container { max-width:1000px; margin:0 auto; }
+header { text-align:center; margin-bottom:20px; }
+.eyebrow { display:inline-block; background:var(--navy); color:#fff; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; padding:5px 14px; border-radius:999px; margin-bottom:10px; }
+h1 { font-size:1.9rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.tagline { color:#64748b; font-size:1rem; font-style:italic; }
+.back-link { display:inline-block; background:#FFD100; color:var(--navy); border:1.5px solid var(--gold); padding:9px 18px; border-radius:8px; text-decoration:none; font-weight:800; font-size:.9rem; margin-bottom:14px; }
+.back-link:hover { background:var(--gold); color:#fff; }
+.big-idea { background:linear-gradient(120deg,#fef3c7,#fef08a); border:2px solid var(--gold); border-radius:10px; padding:14px 18px; margin:16px 0; color:#78350f; }
+.card { background:#fff; border-radius:14px; padding:22px 26px; box-shadow:0 4px 14px rgba(0,0,0,0.08); margin:22px 0; border-top:5px solid var(--blue); }
+.card h2 { font-size:1.35rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.problem-text { background:#f1f5f9; padding:12px 16px; border-left:4px solid var(--navy); border-radius:6px; margin:12px 0 16px; }
+.controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; background:#f8fafc; padding:14px 16px; border:1px solid #cbd5e1; border-radius:8px; margin:12px 0; justify-content:center; }
+.controls label { font-weight:700; color:var(--navy); display:flex; align-items:center; gap:6px; }
+.controls input[type=number], .controls select, .controls input[type=text] { padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.95rem; width:90px; }
+.controls select { width:auto; }
+.controls input[type=range] { width:170px; }
+.controls button, .vbtn { padding:8px 14px; border-radius:8px; border:1.5px solid #1e40af; background:#2563eb; color:#fff; font-weight:800; cursor:pointer; font-family:inherit; font-size:.92rem; }
+.controls button.alt, .vbtn.alt { background:#f1f5f9; color:var(--navy); border-color:#cbd5e1; }
+.stage { display:flex; justify-content:center; margin:10px 0; overflow-x:auto; }
+.stage svg { max-width:100%; height:auto; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; }
+.readout { text-align:center; font-size:1.3rem; font-weight:900; color:var(--navy); margin:12px 0; }
+.readout small { display:block; font-size:.92rem; font-weight:700; color:#475569; margin-top:4px; }
+.tip { background:#eff6ff; border-left:4px solid var(--blue); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.94rem; }
+.steps { background:#f0fdf4; border-left:4px solid var(--green); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.95rem; font-family:Consolas,'Courier New',monospace; white-space:pre-wrap; }
+table.vt { border-collapse:collapse; margin:10px auto; font-size:.95rem; background:#fff; }
+table.vt th { background:var(--navy); color:#fff; padding:8px 12px; }
+table.vt td { padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-weight:700; }
+footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; padding-top:16px; border-top:1px dashed #cbd5e1; }
+</style>
+<style>.qlist .wsvis{display:inline-block;margin:8px 12px 6px 0;vertical-align:top}</style>
+</head>
+<body>
+<div class="container">
+<a href="msos-elective-hawaiian-quilts.html" class="back-link">← Course Home</a>
+<header>
+  <div class="eyebrow">Elective · Visual Explorer</div>
+  <h1>🔍 Scale &amp; Echo Lab</h1>
+  <p class="tagline">Enlarge a paper pattern into a quilt block, then add rows of echo quilting.</p>
+</header>
+<div class="big-idea"><strong>The big idea:</strong> Multiply lengths by the scale factor <em>k</em> and the area grows by <em>k</em>². Echo quilting adds outlines at an equal distance from the design.</div>
+<section class="card">
+<h2>🔍 Scale Up the Pattern</h2>
+<div class="controls"><label>Paper pattern side <input type="number" id="scP" value="6" min="2" max="12" style="width:60px" oninput="scDraw()"> in.</label><label>Scale factor <input type="range" id="scK" min="1" max="6" step="0.5" value="3" oninput="scDraw()"><span id="scKv"></span></label></div>
+<div class="stage"><svg id="scSvg" viewBox="0 0 640 260" width="640" height="260"></svg></div><div class="readout" id="scRead"></div>
+</section>
+<section class="card">
+<h2>〰️ Echo Quilting</h2>
+<div class="controls"><label>Rows <input type="range" id="ecN" min="0" max="10" value="4" oninput="ecDraw()"><span id="ecNv"></span></label><label>Spacing <input type="range" id="ecS" min="3" max="12" value="6" oninput="ecDraw()"><span id="ecSv"></span></label><label>Motif <select id="ecM" onchange="ecDraw()"><option>ulu</option><option>kalo</option><option>fern</option><option>petal</option></select></label></div>
+<div class="stage"><svg id="ecSvg" viewBox="0 0 320 320" width="320" height="320"></svg></div><div class="readout" id="ecRead"></div>
+</section>
+<footer>Mary, Star of the Sea School · Elective · Hawaiian Quilt Patterns &amp; Geometry · Dr. Park</footer>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function $(id){return document.getElementById(id);}
+function fmt(n,d){if(d==null)d=6;const r=Math.round(n*Math.pow(10,d))/Math.pow(10,d);return r.toLocaleString('en-US',{maximumFractionDigits:d});}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t;}return a;}
+
+const MOT3={"ulu": "M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z", "kalo": "M90.0,0.0 L89.0,5.2 L86.0,10.0 L81.2,14.1 L74.9,17.2 L67.5,18.8 L60.0,18.6 L53.3,16.7 L48.5,13.3 L46.0,9.3 L45.6,5.5 L46.2,2.5 L46.5,0.0 L46.2,-2.5 L45.6,-5.5 L46.0,-9.3 L48.5,-13.3 L53.3,-16.7 L60.0,-18.6 L67.5,-18.8 L74.9,-17.2 L81.2,-14.1 L86.0,-10.0 L89.0,-5.2 L90.0,-0.0 Z M12,-2.5 L36,-2.5 L36,2.5 L12,2.5 Z", "fern": "M20,-2 L96,-1 L96,1 L20,2 Z M30,1 L36,14.0 L39,11.0 L34,1 Z M30,-1 L36,-14.0 L39,-11.0 L34,-1 Z M41,1 L47,12.4 L50,9.4 L45,1 Z M41,-1 L47,-12.4 L50,-9.4 L45,-1 Z M52,1 L58,10.8 L61,7.800000000000001 L56,1 Z M52,-1 L58,-10.8 L61,-7.800000000000001 L56,-1 Z M63,1 L69,9.2 L72,6.199999999999999 L67,1 Z M63,-1 L69,-9.2 L72,-6.199999999999999 L67,-1 Z M74,1 L80,7.6 L83,4.6 L78,1 Z M74,-1 L80,-7.6 L83,-4.6 L78,-1 Z M85,1 L91,6.0 L94,3.0 L89,1 Z M85,-1 L91,-6.0 L94,-3.0 L89,-1 Z", "petal": "M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z", "swirl": "M14,-4 C30,-34 70,-46 98,-26 C84,-28 66,-24 52,-12 C44,-5 34,6 14,6 Z"};
+function hqPaths(m){let p='';for(let k=0;k<4;k++)p+=`<path d="${MOT3[m]}" transform="rotate(${90*k+22.5})"/><path d="${MOT3[m]}" transform="rotate(${90*k}) scale(1,-1) rotate(22.5)"/>`;return p+'<circle r="16"/>';}
+function scDraw(){const p=Math.max(1,+$('scP').value||6),k=+$('scK').value;$('scKv').textContent=k;const svg=$('scSvg');const big=Math.min(230,40*k),sm=230/Math.max(k,1)*(k>=1?1:1);
+ const a=Math.min(220,220/k);let o=`<rect x="20" y="${240-a}" width="${a}" height="${a}" fill="#fffbeb" stroke="#a16207" stroke-width="2"/><g transform="translate(${20+a/2},${240-a/2}) scale(${a/230})" fill="#b91c1c">${hqPaths('ulu')}</g>`;
+ o+=`<text x="${20+a/2}" y="${232-a}" font-size="12" font-weight="800" text-anchor="middle" fill="#1a2a4a">paper ${p} in.</text>`;
+ o+=`<rect x="380" y="20" width="220" height="220" fill="#fffbeb" stroke="#a16207" stroke-width="2"/><g transform="translate(490,130) scale(${220/230})" fill="#b91c1c">${hqPaths('ulu')}</g><text x="490" y="254" font-size="12" font-weight="800" text-anchor="middle" fill="#1a2a4a">quilt ${Math.round(p*k*10)/10} in.</text>`;
+ o+=`<text x="300" y="130" font-size="20" font-weight="900" text-anchor="middle" fill="#b45309">× ${k} →</text>`;svg.innerHTML=o;
+ const A=p*p,A2=A*k*k;$('scRead').innerHTML=`Side ${p} in. → ${Math.round(p*k*100)/100} in. · Area ${A} in² → ${Math.round(A2*100)/100} in²<small>Lengths × ${k}; area × ${k}² = × ${Math.round(k*k*100)/100}. (Drawn so both blocks fit; the real quilt block is ${k} times as wide.)</small>`;}
+function ecDraw(){const n=+$('ecN').value,g=+$('ecS').value,m=$('ecM').value;$('ecNv').textContent=n;$('ecSv').textContent=g;const P=hqPaths(m);
+ let o=`<rect x="4" y="4" width="312" height="312" rx="8" fill="#fffbeb" stroke="#a16207" stroke-width="2"/><g transform="translate(160,160) scale(1.05)">`;
+ for(let i=n;i>=1;i--){const w=2*g*i;o+=`<g fill="none" stroke="#475569" stroke-width="${w+1.6}" stroke-linejoin="round">${P}</g><g fill="none" stroke="#fffbeb" stroke-width="${w-1.6}" stroke-linejoin="round">${P}</g>`;}
+ o+=`<g fill="#b91c1c">${P}</g></g>`;$('ecSvg').innerHTML=o;
+ $('ecRead').innerHTML=`${n} echo row${n===1?'':'s'}, ${g} units apart<small>The outer row is ${n*g} units from the design. Notice the corners get rounder with every row.</small>`;}
+scDraw();ecDraw();
+</script>
+</body></html>

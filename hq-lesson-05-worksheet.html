@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Putting Symmetry Together — Worksheet</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1a2a4a;--gold:#FFD100;--gold-deep:#b8860b;--ink:#1f2937;--dim:#64748b;--accent:#b91c1c;--accent-deep:#7f1d1d;--accent-soft:#fee2e2;--pos:#059669;--neg:#dc2626}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%);color:var(--ink);min-height:100vh;padding:24px 16px;line-height:1.6}
+.container{max-width:1000px;margin:0 auto}
+header{text-align:center;margin-bottom:20px}
+.eyebrow{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+h1{font-size:2rem;font-weight:900;line-height:1.1;color:var(--navy);margin-bottom:6px}
+.tagline{color:var(--dim);font-size:.98rem;font-style:italic}
+.back-to-unit{display:inline-block;background:var(--gold);color:var(--navy);border:1.5px solid var(--gold-deep);padding:9px 18px;border-radius:8px;font-weight:800;font-size:.92rem;text-decoration:none;margin-bottom:16px;box-shadow:0 2px 6px rgba(184,134,11,0.25);cursor:pointer}
+.back-to-unit:hover{background:var(--gold-deep);color:#fff;transform:translateX(-2px)}
+main{display:flex;flex-direction:column;gap:20px}
+section.card{background:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-top:5px solid var(--accent)}
+section.card h2{color:var(--accent-deep);font-size:1.2rem;font-weight:800;margin-bottom:10px}
+section.card h3{color:var(--navy);font-size:1rem;font-weight:800;margin:12px 0 8px}
+.intro{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-size:.95rem}
+.rule{background:#fef3c7;border-left:5px solid #b8860b;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:.94rem}
+.rule strong{color:#78350f}
+table.rules{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:.98rem}
+table.rules th,table.rules td{border:1.5px solid #94a3b8;padding:8px 12px;text-align:center}
+table.rules th{background:var(--navy);color:#fff;font-weight:800}
+table.rules tr:nth-child(even) td{background:#f8fafc}
+.pos{color:var(--pos);font-weight:800}
+.neg{color:var(--neg);font-weight:800}
+ol.qlist{list-style:none;counter-reset:q;padding:0;margin-top:8px}
+ol.qlist>li{counter-increment:q;position:relative;padding:9px 0 9px 42px;border-bottom:1px dashed #d1d5db}
+ol.qlist>li:last-child{border-bottom:none}
+ol.qlist>li::before{content:counter(q);position:absolute;left:0;top:9px;width:30px;height:30px;background:var(--accent);color:#fff;border-radius:50%;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.answer-line{display:inline-block;min-width:120px;border-bottom:1.5px solid #64748b;margin-left:6px}
+.answer-line-lg{display:inline-block;min-width:200px;border-bottom:1.5px solid #64748b;margin-left:6px}
+.reveal-btn{display:inline-block;background:var(--gold);color:var(--navy);border:1px solid var(--gold-deep);padding:8px 14px;border-radius:6px;font-weight:800;font-size:.9rem;cursor:pointer;margin:6px 0}
+.reveal-btn:hover{background:var(--gold-deep);color:#fff}
+.ak{display:none;background:#ecfccb;border-left:5px solid #65a30d;padding:10px 14px;border-radius:6px;margin:10px 0;font-size:.92rem}
+.ak.open{display:block}
+.ak h4{color:#3f6212;margin-bottom:8px;font-size:.95rem}
+footer{text-align:center;margin-top:24px;color:var(--dim);font-size:.82rem;padding-top:16px;border-top:1px dashed #cbd5e1}
+@media print{body{background:#fff;padding:0} section.card{box-shadow:none;border:1px solid #cbd5e1;page-break-inside:avoid} .reveal-btn{display:none} .ak{display:block} .back-to-unit{display:none}}
+
+/* --- Digital fillable additions --- */
+input.ans {
+  display:inline-block; min-width:110px; max-width:280px;
+  padding:5px 10px; margin-left:6px;
+  border:1.5px solid #94a3b8; border-radius:6px;
+  font-family:inherit; font-size:.98rem; font-weight:700;
+  background:#fff; color:#1f2937;
+  transition:all .15s ease;
+}
+input.ans:focus { outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
+input.ans.correct { background:#dcfce7; border-color:#16a34a; color:#14532d; }
+input.ans.wrong { background:#fee2e2; border-color:#dc2626; color:#7f1d1d; }
+input.ans.nocheck { background:#f8fafc; border-color:#cbd5e1; color:#334155; }
+.check-btn {
+  display:inline-block; background:#2563eb; color:#fff;
+  border:1px solid #1e40af; padding:8px 16px;
+  border-radius:6px; font-weight:800; font-size:.9rem; cursor:pointer;
+  margin:10px 8px 6px 0;
+}
+.check-btn:hover { background:#1e40af; }
+.reset-btn {
+  display:inline-block; background:#f1f5f9; color:#1a2a4a;
+  border:1px solid #cbd5e1; padding:8px 14px;
+  border-radius:6px; font-weight:700; font-size:.88rem; cursor:pointer;
+  margin:10px 4px 6px 0;
+}
+.reset-btn:hover { background:#e2e8f0; }
+.score {
+  display:inline-block; padding:6px 12px; margin-left:6px;
+  font-weight:800; font-size:.95rem; border-radius:6px;
+  background:#f1f5f9; color:#1a2a4a;
+  min-width:120px; text-align:center;
+}
+.score.good { background:#dcfce7; color:#14532d; }
+.score.mid { background:#fef9c3; color:#713f12; }
+.score.low { background:#fee2e2; color:#7f1d1d; }
+.overall-check {
+  background:#fffbeb; border:2px solid #b8860b; border-radius:12px;
+  padding:14px 18px; margin:20px 0 10px; text-align:center;
+}
+.overall-check h3 { color:#78350f; font-size:1.05rem; margin-bottom:8px; font-weight:800; }
+@media print {
+  .check-btn, .reset-btn, .score, .overall-check, .save-toolbar { display:none !important; }
+  input.ans { border:none; border-bottom:1.5px solid #64748b; background:transparent !important; border-radius:0; color:#000 !important; }
+}
+
+
+/* Better rendering for Greek math symbols (π, Σ, etc.) — otherwise Segoe UI renders π like a wavy n */
+@font-face {
+  font-family: 'GreekMath';
+  src: local('Cambria Math'), local('STIX Two Math'), local('Latin Modern Math'), local('Palatino Linotype'), local('Palatino'), local('Georgia'), local('Times New Roman'), local('serif');
+  unicode-range: U+03B1-03C9, U+03D1-03D6, U+03F1, U+03F5;
+}
+body, input, button, textarea, select { font-family: 'GreekMath', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important; }
+
+</style><style id="mini-calc-style">
+.mcalc{display:inline-block;background:#f1f5f9;border:1.5px solid #94a3b8;border-radius:10px;padding:8px;margin:10px 0 4px;width:220px;vertical-align:top}
+.mcalc-title{font-size:.8rem;font-weight:800;color:#1a2a4a;margin:0 0 6px 2px}
+.mcalc-disp{background:#fff;border:1.5px solid #cbd5e1;border-radius:6px;padding:6px 8px;text-align:right;font:700 1.05rem/1.2 'Segoe UI',Arial,sans-serif;min-height:2.4em;overflow-wrap:anywhere;margin-bottom:6px}
+.mcalc-expr{display:block;font-size:.75rem;color:#64748b;font-weight:600;min-height:1em}
+.mcalc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mcalc-grid button{padding:8px 0;border:1px solid #cbd5e1;border-radius:6px;background:#fff;font-weight:800;font-size:.95rem;cursor:pointer;color:#1f2937}
+.mcalc-grid button:hover{background:#e0f2fe}
+.mcalc-grid button.op{background:#fed7aa;color:#9a3412;border-color:#fdba74}
+.mcalc-grid button.eq{background:#2563eb;color:#fff;border-color:#1e40af}
+.mcalc-grid button.clr{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+@media print{.mcalc{display:none!important}}
+</style>
+<style id="mcalc-kb-css">.mcalc:focus{outline:3px solid #60a5fa;outline-offset:2px}.mcalc:focus-within{outline:3px solid #60a5fa;outline-offset:2px}.mcalc-tip{font-size:.7rem;color:#64748b;margin:6px 2px 0;line-height:1.35}</style><style>.qlist .wsvis{display:inline-block;margin:8px 12px 6px 0;vertical-align:top}</style>
+</head><body>
+<style id="g45-style">
+.wsvis{display:block;margin:10px auto 6px;max-width:560px;width:100%;height:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px}
+.ak ol{margin:4px 0 0 20px;padding:0;line-height:1.6}
+.ak ol li{margin-bottom:6px}
+.ak .why{color:#334155}
+.hint{color:#64748b;font-size:.86rem}
+</style>
+
+<div class="container">
+<header>
+  <div class="eyebrow">Elective · Lesson 5 · Worksheet</div>
+  <h1>⭐ Putting Symmetry Together Worksheet</h1>
+  <p class="tagline">Lesson 5 practice. Type your answers, then click Check Answers.</p>
+<p class="digitally-fillable-note" style="text-align:center; margin-top:8px; font-size:.9rem; color:#64748b;">💡 Type your answers into the boxes, then click <strong>Check Answers</strong> in each section.</p></header>
+<a href="msos-elective-hawaiian-quilts.html#lesson=5" class="back-to-unit">← Back to Lesson</a>
+
+<main>
+<div style="text-align:center; margin:8px 0 4px; font-size:.82rem; color:#0c4a6e; font-style:italic;">📝 Answers auto-save in this browser. <button type="button" onclick="clearAllAnswers()" style="padding:3px 10px; border-radius:5px; border:1px solid #cbd5e1; background:#f1f5f9; color:#64748b; font-size:.78rem; cursor:pointer;">Clear all</button></div>
+<section class="card" id="wsec1">
+<h2>1️⃣ Mixed Practice</h2>
+<div class="intro">Use both kinds of symmetry.</div>
+<h3>Practice:</h3>
+<ol class="qlist">
+<li>A design cut from paper folded in quarters has rotational symmetry of order <input class="ans" data-a="2" size="5">.</li>
+<li>A design cut from paper folded in eighths has how many lines of symmetry? <input class="ans" data-a="4" size="5"><svg class="wsvis" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" style="max-width:170px !important" role="img" aria-label="folds"><rect x="10" y="10" width="150" height="150" fill="#fef3c7" stroke="#a16207" stroke-width="2"/><polygon points="85.0,85.0 160.0,85.0 160.0,10.0" fill="#fca5a5" opacity=".6"/><line x1="85.0" y1="10" x2="85.0" y2="160" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/><line x1="10" y1="85.0" x2="160" y2="85.0" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/><line x1="10" y1="10" x2="160" y2="160" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/><line x1="10" y1="160" x2="160" y2="10" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/></svg></li>
+<li>How many lines of symmetry does this design have? <input class="ans" data-a="6" size="5"><svg class="wsvis" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="max-width:200px !important" role="img" aria-label="quilt design"><rect x="4" y="4" width="192" height="192" rx="6" fill="#fffbeb" stroke="#a16207" stroke-width="2"/><g transform="translate(100.0,100.0) scale(0.870)" fill="#b91c1c" fill-rule="nonzero"><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(15.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(0.00) scale(1,-1) rotate(15.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(75.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(60.00) scale(1,-1) rotate(15.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(135.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(120.00) scale(1,-1) rotate(15.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(195.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(180.00) scale(1,-1) rotate(15.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(255.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(240.00) scale(1,-1) rotate(15.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(315.00)"/><path d="M22.0,2.0 L30.0,6.0 L42.0,15.0 L50.0,9.0 L60.0,19.0 L68.0,11.0 L78.0,17.0 L86.0,8.0 L96.0,0.0 L86.0,-7.4 L78.0,-15.6 L68.0,-10.1 L60.0,-17.5 L50.0,-8.3 L42.0,-13.8 L30.0,-5.5 L22.0,-2.0 Z M44,0 a10,10 0 1,0 0.1,0 Z" transform="rotate(300.00) scale(1,-1) rotate(15.00)"/><circle r="16"/></g></svg></li>
+<li>What is the order of rotational symmetry of this design? <input class="ans" data-a="5" size="5"><svg class="wsvis" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="max-width:200px !important" role="img" aria-label="quilt design"><rect x="4" y="4" width="192" height="192" rx="6" fill="#fffbeb" stroke="#a16207" stroke-width="2"/><g transform="translate(100.0,100.0) scale(0.870)" fill="#b91c1c" fill-rule="nonzero"><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(18.00)"/><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(0.00) scale(1,-1) rotate(18.00)"/><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(90.00)"/><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(72.00) scale(1,-1) rotate(18.00)"/><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(162.00)"/><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(144.00) scale(1,-1) rotate(18.00)"/><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(234.00)"/><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(216.00) scale(1,-1) rotate(18.00)"/><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(306.00)"/><path d="M18,0 C40,-22 80,-18 92,0 C80,18 40,22 18,0 Z" transform="rotate(288.00) scale(1,-1) rotate(18.00)"/><circle r="16"/></g></svg></li>
+<li>A design has rotational symmetry of order 8. What is the smallest angle you can turn it so it looks the same? <input class="ans" data-a="45" size="5">°</li>
+<li>A design looks the same after a turn of 120°. What is its order of rotational symmetry? <input class="ans" data-a="3" size="5"></li>
+</ol>
+<button class="check-btn" onclick="checkSection('wsec1')">✓ Check Answers</button><button type="button" onclick="saveAnswersToFile()" class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #047857; background:#059669; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0;">💾 Save</button><label class="save-btn" style="padding:7px 12px; border-radius:6px; border:1px solid #0369a1; background:#0284c7; color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; margin:8px 4px 6px 0; display:inline-block;">📁 Load<input type="file" accept=".json" style="display:none;" onchange="loadAnswersFromFile(event)"></label><button class="reset-btn" onclick="resetSection('wsec1')">↺ Clear</button><span class="score" id="score-wsec1">—</span> <button class="reveal-btn" onclick="toggle('ak1')">Show / Hide Answer Key</button>
+<div id="ak1" class="ak"><h4>Answer Key — Section 1</h4><ol><li><strong>2.</strong> It matches itself every 180° (360 ÷ 180 = 2).</li><li><strong>4.</strong> Each fold line becomes a mirror line. Folding in eighths makes 4 fold lines through the center.</li><li><strong>6.</strong> The design is made of 6 mirrored pairs, so it has 6 lines of symmetry.</li><li><strong>5.</strong> There are 5 identical arms. It matches itself 5 times in one full turn.</li><li><strong>45°.</strong> 360° ÷ 8 = 45°.</li><li><strong>3.</strong> 360° ÷ 120° = 3.</li></ol></div>
+</section>
+</main>
+<footer>Mary, Star of the Sea School · Elective · Putting Symmetry Together · Dr. Park</footer>
+</div>
+<script>function toggle(id){document.getElementById(id).classList.toggle('open')}</script>
+<script>
+
+// --- Digital fillable check logic (auto-injected) ---
+function normalizeAns(s){s=String(s||'').trim().toLowerCase();if(!s)return'';
+  s = s.replace(/√\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/g, function(m, n){ return Number(Math.sqrt(Number(n)).toPrecision(10)).toString(); });
+  s = s.replace(/sqrt\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/gi, function(m, n){ return Number(Math.sqrt(Number(n)).toPrecision(10)).toString(); });
+  var __SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,function(m){var out='^';for(var i=0;i<m.length;i++)out+=(__SUP[m[i]]||m[i]);return out;});
+  s = s.replace(/\s+/g,'').replace(/,/g,'').replace(/\$/g,'').replace(/%/g,'').replace(/−/g,'-').replace(/×/g,'*').replace(/·/g,'*');
+  s = s.replace(/(\d)x(?=\d|-?\d)/g,'$1*');
+  s = s.replace(/\*10\^(-?\d+)/g,'e$1').replace(/(^|[^\d\w])10\^(-?\d+)/g,'$11e$2');
+  return s;}
+function toNumber(s){const c=normalizeAns(s);if(!c)return null;
+  const f=c.match(/^(-?\d+(\.\d+)?)\/(-?\d+(\.\d+)?)$/);if(f)return Number(f[1])/Number(f[3]);
+  const pw=c.match(/^(-?\d+(?:\.\d+)?)\^(-?\d+(?:\.\d+)?)$/);if(pw)return Math.pow(Number(pw[1]),Number(pw[2]));
+  const ipw=c.match(/^1\/(-?\d+(?:\.\d+)?)\^(-?\d+(?:\.\d+)?)$/);if(ipw){const v=Math.pow(Number(ipw[1]),Number(ipw[2]));return v!==0?1/v:null;}
+  const n=Number(c);return isFinite(n)?n:null;}
+function isCorrect(student, expected) {
+  if (!expected) return null; // uncheckable
+  const ns = toNumber(student);
+  const ne = toNumber(expected);
+  if (ns !== null && ne !== null) {
+    if (Math.abs(ne) < 1e-12) return Math.abs(ns) < 1e-9;
+    return Math.abs(ns - ne) / Math.abs(ne) < 5e-3;
+  }
+  return normalizeAns(student) === normalizeAns(expected);
+}
+function checkSection(id) {
+  const sec = document.getElementById(id);
+  if (!sec) return {correct:0, total:0, checkable:0};
+  let correct = 0, total = 0, checkable = 0;
+  sec.querySelectorAll('input.ans').forEach(inp => {
+    total++;
+    const expected = inp.dataset.a || '';
+    if (!expected) { inp.classList.add('nocheck'); return; }
+    checkable++;
+    const student = inp.value;
+    if (!student.trim()) {
+      inp.classList.remove('correct','wrong');
+      return;
+    }
+    const ok = isCorrect(student, expected);
+    inp.classList.toggle('correct', ok === true);
+    inp.classList.toggle('wrong', ok === false);
+    if (ok === true) correct++;
+  });
+  const scoreEl = document.getElementById('score-' + id);
+  if (scoreEl) {
+    const denom = checkable || total;
+    const pct = denom ? Math.round(100 * correct / denom) : 0;
+    scoreEl.textContent = `${correct} / ${denom}  (${pct}%)`;
+    scoreEl.classList.remove('good','mid','low');
+    if (pct >= 90) scoreEl.classList.add('good');
+    else if (pct >= 70) scoreEl.classList.add('mid');
+    else scoreEl.classList.add('low');
+  }
+  return {correct, total, checkable};
+}
+function resetSection(id) {
+  const sec = document.getElementById(id);
+  if (!sec) return;
+  sec.querySelectorAll('input.ans').forEach(inp => {
+    inp.value = '';
+    inp.classList.remove('correct','wrong');
+  });
+  const scoreEl = document.getElementById('score-' + id);
+  if (scoreEl) {
+    scoreEl.textContent = '—';
+    scoreEl.classList.remove('good','mid','low');
+  }
+}
+function checkAllWorksheet() {
+  let correct = 0, total = 0;
+  document.querySelectorAll('section.card[id^="wsec"]').forEach(sec => {
+    const r = checkSection(sec.id);
+    correct += r.correct; total += r.checkable;
+  });
+  const scoreEl = document.getElementById('score-total');
+  if (scoreEl) {
+    const pct = total ? Math.round(100 * correct / total) : 0;
+    scoreEl.textContent = `${correct} / ${total}  (${pct}%)`;
+    scoreEl.classList.remove('good','mid','low');
+    if (pct >= 90) scoreEl.classList.add('good');
+    else if (pct >= 70) scoreEl.classList.add('mid');
+    else scoreEl.classList.add('low');
+    scoreEl.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('ans')) {
+    e.preventDefault();
+    var scope = e.target.closest('section') || document;   // stay inside this section
+    var inputs = Array.from(scope.querySelectorAll('input.ans, input.free'));
+    var i = inputs.indexOf(e.target);
+    if (i >= 0 && i < inputs.length - 1) inputs[i+1].focus(); else e.target.blur();
+  }
+});
+
+</script>
+<script>
+/* MSOS-LENIENT-GRADING v5: accept plain numbers without units, and equivalent number formats (.5 = 0.50 = 1/2, 10×10^4 = 10*10^4 = 1e5). */
+(function(){
+  if (typeof window.isCorrect !== 'function' || window.__msosLenient) return;
+  window.__msosLenient = true;
+  var ORIG = window.isCorrect;
+  var SUP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':''};
+  var MULT = {thousand:1e3, million:1e6, billion:1e9, trillion:1e12};
+  var U1 = /^[mglLsWJAVNC]$/;
+  var U2 = /^(cm|mm|km|kg|mg|ml|dl|kl|ft|in|yd|mi|lb|oz|hr|yr|hz|au|nm|kw|wh|pt|qt|ly|ms|mw|kn|kj|cc|mo|wk|mv|ma|ev)$/i;
+  function parse(raw){
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return null;
+    s = s.replace(/[⁰¹²³⁴-⁹⁻⁺]+/g, function(m){ var o='^'; for (var i=0;i<m.length;i++) o += SUP[m[i]]; return o; });
+    s = s.replace(/[≈~]/g,'').replace(/^\s*(approx\.?|about)\s*/i,'').replace(/\s*approx\.?\s*$/i,'').trim();
+    var v, rest, mm = s.match(/^([+\-−]?)\s*\$?\s*(\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) {
+      v = (Number(mm[2]) + Number(mm[3]) / Number(mm[4])) * (mm[1] && mm[1] !== '+' ? -1 : 1);
+      rest = mm[5];
+    } else {
+      var t = s.replace(/[\s,$%]/g,'').replace(/[−–]/g,'-').replace(/[×·✕]/g,'*');
+      t = t.replace(/(\d)[xX](?=\d)/g,'$1*');
+      t = t.replace(/\*10\^\(?([+-]?\d+)\)?/g,'e$1').replace(/^10\^\(?([+-]?\d+)\)?/,'1e$1');
+      var m = t.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(?:\/(\d+\.?\d*|\.\d+)(?![\d.]))?(.*)$/);
+      if (!m) return null;
+      v = Number(m[1]) / (m[2] ? Number(m[2]) : 1);
+      rest = m[3];
+    }
+    if (!isFinite(v)) return null;
+    rest = String(rest).replace(/\s+/g,'').replace(/[✓°Ωω¢]/g,'').replace(/[).,;:!]+$/,'');
+    var base = v, lw = rest.toLowerCase();
+    for (var k in MULT) { if (lw.indexOf(k) === 0) { v = v * MULT[k]; rest = rest.slice(k.length); break; } }
+    return {v:v, base:base, rest:rest, spaced:/\d\s+[A-Za-z\u00b5\u00b0\u03a9]/.test(s)};
+  }
+  function unitOK(rest, strict, spaced){
+    if (!rest) return true;
+    if (/[0-9]/.test(rest.replace(/\^?-?[23](?=\/|$)/g,''))) return false;
+    var pieces = rest.replace(/\bper\b/ig,'/').split('/');
+    for (var i=0;i<pieces.length;i++){
+      var p = pieces[i].replace(/\^?-?[23]$/,'');
+      if (p === '') continue;
+      if (!/^[A-Za-zµ][A-Za-zµ'\-]*$/.test(p)) return false;
+      if (p.length === 1) { if (!(strict ? (U1.test(p) && (i > 0 || spaced)) : /^[mglswjavnc]$/i.test(p))) return false; }
+      else if (p.length === 2) { if (!U2.test(p)) return false; }
+    }
+    return true;
+  }
+  function isTimes(r){ return /^(\*|times?)$/i.test(r); }
+  function close(a,b){ if (Math.abs(b) < 1e-12) return Math.abs(a) < 1e-9; return Math.abs(a-b)/Math.abs(b) < 5e-3; }
+  function tnorm(x){ return String(x == null ? '' : x).toLowerCase().replace(/[\s,$%]+/g,'').replace(/[\u2212\u2013]/g,'-').replace(/[\u00d7\u00b7]/g,'*').replace(/\.+$/,''); }
+  function ineq(x){
+    var t = String(x == null ? '' : x).toLowerCase().replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/\s+/g,'')
+      .replace(/[\u2212\u2013]/g,'-').replace(/>=|=>/g,'\u2265').replace(/<=|=</g,'\u2264');
+    var m = t.match(/^([a-z])(<|>|\u2264|\u2265)([+-]?(?:\d+\.?\d*|\.\d+)(?:\/\d+)?)$/);
+    var flip = {'<':'>','>':'<','\u2264':'\u2265','\u2265':'\u2264'};
+    if (!m) { var r = t.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:\/\d+)?)(<|>|\u2264|\u2265)([a-z])$/); if (!r) return null; m = [null, r[3], flip[r[2]], r[1]]; }
+    var p = m[3].split('/'), v = Number(p[0]) / (p[1] ? Number(p[1]) : 1);
+    return isFinite(v) ? {v:m[1], op:m[2], n:v} : null;
+  }
+  function extra(user, exp){
+    var list0 = Array.isArray(exp) ? exp : [exp], list = [];
+    for (var q=0;q<list0.length;q++){ var s0 = String(list0[q] == null ? '' : list0[q]); list.push(s0); if (s0.indexOf('|') >= 0) list = list.concat(s0.split('|')); }
+    var uN = tnorm(user), uI = ineq(user);
+    if (uI) { for (var q3=0;q3<list.length;q3++){ var eI = ineq(list[q3]); if (eI && eI.v===uI.v && eI.op===uI.op && Math.abs(eI.n-uI.n) < 1e-9) return true; } }
+    for (var q2=0;q2<list.length;q2++){ if (list[q2].indexOf('|') < 0 && uN && uN === tnorm(list[q2])) return true; }
+    var dropLhs = function(t){ return t.replace(/^(?:sa|area|surfacearea|[a-z])=(?!=)/,''); }, uD = dropLhs(uN);
+    var lhs = {}, hasLhs = false; for (var q5=0;q5<list.length;q5++){ var t5 = tnorm(list[q5]); if (/^[a-z]=(?!=)/.test(t5)) { lhs[t5[0]] = 1; hasLhs = true; } }
+    var lhsOk = !(/^[a-z]=(?!=)/.test(uN) && hasLhs && !lhs[uN[0]]);
+    for (var q4=0;q4<list.length;q4++){ if (lhsOk && list[q4].indexOf('|') < 0 && uD && uD === dropLhs(tnorm(list[q4]))) return true; }
+    var uTxt = String(user||'').trim().toLowerCase().replace(/\s+/g,' ');
+    var u = parse(user) || parse(String(user||'').replace(/^\s*(?:SA|sa|Area|area|[A-Za-z])\s*=\s*/,''));
+    for (var i=0;i<list.length;i++){
+      var e = String(list[i] == null ? '' : list[i]);
+      if (!e.trim()) continue;
+      var arrow = e.split('→');
+      if (arrow.length > 1) {
+        var w = (arrow[1].match(/[A-Za-z][A-Za-z'\-]{2,}/) || [])[0];
+        if (w && (uTxt === w.toLowerCase() || uTxt.indexOf(w.toLowerCase() + ' ') === 0)) return true;
+      }
+      if (!u) continue;
+      var segs = [e].concat(e.split(/→|≈|;|\s+or\s+/i));
+      for (var j=0;j<segs.length;j++){
+        var p = parse(segs[j]);
+        if (!p) continue;
+        var pTimes = isTimes(p.rest);
+        if (!pTimes && !unitOK(p.rest, true, p.spaced)) continue;
+        var uOK = unitOK(u.rest, false) || (pTimes && (isTimes(u.rest) || /^x$/i.test(u.rest)));
+        if (!uOK) continue;
+        if (close(u.v, p.v) || (p.base !== p.v && close(u.v, p.base))) return true;
+      }
+    }
+    return false;
+  }
+  window.__msosLenientExtra = extra;
+  function isList(x){ var t = String(x == null ? '' : x); return /\d\s*,\s*[-\u2212(]?\d/.test(t) && !/^\s*\$?-?\d{1,3}(,\d{3})+(\.\d+)?\s*[a-zA-Z%\u00b0\u00d7\u00b2\u00b3\/]*\s*$/.test(t); }
+  function items(x){ return String(x).split(/[,;]/).map(function(p){ return p.replace(/[()\[\]]/g,'').trim(); }); }
+  function itemEq(a,b){ if (tnorm(a) === tnorm(b)) return true; var pa = parse(a), pb = parse(b); return !!(pa && pb && close(pa.v, pb.v) && unitOK(pa.rest,false) && unitOK(pb.rest,false)); }
+  function listEq(user, exp){
+    var alts = [].concat(exp).reduce(function(acc, x){ return acc.concat(String(x == null ? '' : x).split('|')); }, []);
+    var u = items(user);
+    for (var i=0;i<alts.length;i++){ var a = items(alts[i]); if (a.length !== u.length) continue; var ok = true; for (var j=0;j<a.length;j++){ if (!itemEq(u[j], a[j])) { ok = false; break; } } if (ok) return true; }
+    return false;
+  }
+  window.isCorrect = function(s, e){
+    if (!(e == null || e === '' || (Array.isArray(e) && !e.length)) && String(s == null ? '' : s).trim()) {
+      var anyList = isList(s) || [].concat(e).some(function(x){ return String(x).split('|').some(isList); });
+      if (anyList) { try { return listEq(s, e); } catch(_) {} }
+    }
+    var r = ORIG.apply(this, arguments);
+    if (r === true) return r;
+    if (e == null || e === '' || (Array.isArray(e) && !e.length)) return r;
+    try { if (extra(s, e)) return true; } catch(_) {}
+    return r;
+  };
+})();
+</script>
+
+<script>
+
+// ==== Auto-save + Save/Load Answers ====
+(function(){
+  function storageKey() {
+    return 'msp-ws-' + (location.pathname.split('/').pop() || 'unknown');
+  }
+  function topicFileName() {
+    var base = (location.pathname.split('/').pop() || 'worksheet.html');
+    base = base.replace(/^msp-/, '').replace(/\.html$/, '');
+    return base + '.json';
+  }
+  function allAnswerNodes() {
+    return Array.from(document.querySelectorAll('input.ans, input.free, textarea.free, main input[type="text"]'));
+  }
+  function snapshot() {
+    var out = {};
+    allAnswerNodes().forEach(function(n, i){
+      var key = n.id || ('idx_' + i);
+      out[key] = n.value || '';
+    });
+    return out;
+  }
+  function restore(data) {
+    if (!data) return 0;
+    var nodes = allAnswerNodes();
+    var count = 0;
+    nodes.forEach(function(n){ if (n.id && data[n.id] != null) { n.value = data[n.id]; count++; } });
+    nodes.forEach(function(n, i){ var k = 'idx_' + i; if (!n.id && data[k] != null) { n.value = data[k]; count++; } });
+    return count;
+  }
+  function autoSave() {
+    try {
+      localStorage.setItem(storageKey(), JSON.stringify(snapshot()));
+      showStatus('Auto-saved ' + new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}));
+    } catch(e){}
+  }
+  function showStatus(msg) {
+    var el = document.getElementById('save-status');
+    if (el) el.textContent = msg;
+  }
+  window.saveAnswersToFile = function() {
+    var data = snapshot();
+    data.__savedAt = new Date().toISOString();
+    data.__pageTitle = document.title;
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = topicFileName();
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 0);
+    showStatus('Downloaded ' + topicFileName());
+  };
+  window.loadAnswersFromFile = function(evt) {
+    var f = evt.target.files && evt.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        var data = JSON.parse(e.target.result);
+        var n = restore(data);
+        autoSave();
+        showStatus('Loaded ' + n + ' answers from ' + f.name);
+      } catch(err) {
+        showStatus('Could not load file: ' + err.message);
+      }
+    };
+    reader.readAsText(f);
+    evt.target.value = '';
+  };
+  window.clearAllAnswers = function() {
+    if (!confirm('Clear all your answers on this worksheet? This cannot be undone.')) return;
+    allAnswerNodes().forEach(function(n){ n.value = ''; n.classList.remove('correct','wrong'); });
+    try { localStorage.removeItem(storageKey()); } catch(e){}
+    document.querySelectorAll('.correction-label').forEach(function(n){ n.remove(); });
+    document.querySelectorAll('.score').forEach(function(s){ s.textContent = '—'; s.classList.remove('good','mid','low'); });
+    showStatus('All answers cleared');
+  };
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      var raw = localStorage.getItem(storageKey());
+      if (raw) {
+        var n = restore(JSON.parse(raw));
+        if (n) showStatus('Restored ' + n + ' saved answers');
+      }
+    } catch(e){}
+    var t;
+    document.addEventListener('input', function(e) {
+      if (e.target && (e.target.classList.contains('ans') || e.target.classList.contains('free') || e.target.tagName === 'TEXTAREA' || e.target.type === 'text')) {
+        clearTimeout(t);
+        t = setTimeout(autoSave, 400);
+      }
+    });
+  });
+})();
+
+</script>
+<!--NO-AUTOFILL--><script>(function(){function f(){document.querySelectorAll('input.ans, input[id^="ans"]').forEach(function(i){if(i.dataset.noaf)return;i.dataset.noaf='1';i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('autocapitalize','off');i.setAttribute('spellcheck','false');i.setAttribute('name','ans-'+Math.random().toString(36).slice(2,10));});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();try{new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script><!--/NO-AUTOFILL-->
+<script id="mini-calc-js">
+(function(){
+  var SYM={'*':'×','/':'÷','-':'−','+':'+'};
+  function show(c){var e=c.dataset.expr||''; c.querySelector('.mcalc-val').textContent=e===''?'0':e.replace(/[*\/\-+]/g,function(m){return ' '+SYM[m]+' ';});}
+  function evaluate(str){ // safe parser: + - * / ( ) and decimals
+    var t=str.match(/\d*\.?\d+|[()+\-*\/]/g)||[], i=0;
+    function peek(){return t[i];} function next(){return t[i++];}
+    function factor(){var k=next(); if(k==='-')return -factor(); if(k==='+')return factor(); if(k==='('){var v=expr(); if(next()!==')')throw 0; return v;} var n=parseFloat(k); if(isNaN(n))throw 0; return n;}
+    function term(){var v=factor(); while(peek()==='*'||peek()==='/'){var o=next(),r=factor(); if(o==='/'&&r===0)throw 'div0'; v=o==='*'?v*r:v/r;} return v;}
+    function expr(){var v=term(); while(peek()==='+'||peek()==='-'){var o=next(),r=term(); v=o==='+'?v+r:v-r;} return v;}
+    var v=expr(); if(i<t.length)throw 0; return v;
+  }
+  function fmt(v){var r=Math.round(v*1e10)/1e10; return String(r);}
+  function press(c,k){
+    var e=c.dataset.expr||'', ex=c.querySelector('.mcalc-expr');
+    if(c.dataset.done==='1'){ if(/[0-9.(]/.test(k)){e='';} ex.textContent=''; c.dataset.done=''; }
+    if(k==='C'){e='';ex.textContent='';}
+    else if(k==='BS'){e=e.slice(0,-1);}
+    else if(k==='='){ if(!e)return; try{var v=evaluate(e); ex.textContent=c.querySelector('.mcalc-val').textContent+' ='; e=fmt(v); c.dataset.done='1';}catch(err){ex.textContent=(err==='div0'?'Cannot divide by 0':'Check your entry'); return;} }
+    else if(/[*\/+]/.test(k)){ if(e===''&&k!=='-')return; if(/[*\/+\-]$/.test(e))e=e.slice(0,-1); e+=k; }
+    else if(k==='-'){ if(/[*\/+\-]$/.test(e)&&!/[*\/]$/.test(e))e=e.slice(0,-1); e+=k; }
+    else if(k==='.'){ var last=(e.match(/[\d.]*$/)||[''])[0]; if(last.indexOf('.')>=0)return; e+=(last===''?'0.':'.'); }
+    else { e+=k; }
+    c.dataset.expr=e; show(c);
+  }
+  document.addEventListener('click',function(ev){var c=ev.target.closest&&ev.target.closest('.mcalc'); if(!c)return; try{c.focus({preventScroll:true});}catch(_){c.focus();} var b=ev.target.closest('.mcalc button'); if(b)press(c,b.dataset.k);});
+  function prep(){document.querySelectorAll('.mcalc').forEach(function(c){ if(c.dataset.kb)return; c.dataset.kb='1'; c.setAttribute('tabindex','0'); if(!c.querySelector('.mcalc-tip')){var t=document.createElement('div'); t.className='mcalc-tip'; t.innerHTML='⌨️ Click here, then type numbers on your keyboard. <b>Enter</b> = equals.'; c.appendChild(t);} });}
+  prep(); document.addEventListener('DOMContentLoaded',prep);
+  document.addEventListener('keydown',function(ev){var c=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.mcalc'); if(!c)return; var k=ev.key; var map={'Enter':'=','Backspace':'BS','Delete':'C','Escape':'C','x':'*','X':'*','×':'*','÷':'/'}; k=map[k]||k; if(/^[0-9.()+\-*\/=]$/.test(k)||k==='BS'||k==='C'){ev.preventDefault(); press(c,k);}});
+})();
+</script>
+<!--CHECK-ONE-->
+<style id="check-one-style">
+.one-check-fb{display:inline-block;margin-left:6px;font-weight:800;font-size:.85rem;vertical-align:middle}
+.one-check-fb.ok{color:#15803d}.one-check-fb.no{color:#b91c1c}
+@media print{.one-check-fb{display:none!important}}
+</style>
+<script>
+(function(){
+  function graded(){ return (new URLSearchParams(location.search).get('mode')||'').toLowerCase()==='graded'; }
+  function expected(inp){
+    if (inp.classList.contains('ans')) return inp.dataset.a || '';
+    var m = /^ans(\d+)$/.exec(inp.id||''); if (!m) return '';
+    try { var q = QUESTIONS[+m[1]]; return q ? q.ans : ''; } catch(e){ return ''; }
+  }
+  function test(val, exp){
+    try {
+      if (Array.isArray(exp)) { for (var k=0;k<exp.length;k++){ if (isCorrect(val, exp[k])===true) return true; } return isCorrect(val, exp)===true; }
+      return isCorrect(val, exp)===true;
+    } catch(e){ return false; }
+  }
+  function check(inp){
+    var place=inp, u=inp.nextElementSibling;
+    if (u && u.classList.contains('unit')) place=u;
+    var fb=place.nextElementSibling;
+    if (!fb || !fb.classList.contains('one-check-fb')) { fb=document.createElement('span'); fb.className='one-check-fb'; place.insertAdjacentElement('afterend', fb); }
+    if (!inp.value.trim()) { fb.textContent=''; return; }
+    var ok=test(inp.value, expected(inp));
+    inp.classList.toggle('correct', ok); inp.classList.toggle('wrong', !ok);
+    var card=inp.closest('.q-card'); if (card){ card.classList.toggle('correct', ok); card.classList.toggle('wrong', !ok); }
+    fb.className='one-check-fb '+(ok?'ok':'no');
+    fb.textContent= ok ? '✓ Correct!' : '✗ Try again';
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key!=='Enter' || graded()) return;
+    var t=e.target;
+    if (!t || t.tagName!=='INPUT') return;
+    if (!(t.classList.contains('ans') || /^ans\d+$/.test(t.id||''))) return;
+    if (!expected(t)) return;
+    e.preventDefault(); check(t);
+  }, true);
+  document.addEventListener('input', function(e){
+    var t=e.target; if (!t || t.tagName!=='INPUT') return;
+    var place=t, u=t.nextElementSibling; if (u && u.classList && u.classList.contains('unit')) place=u;
+    var fb=place.nextElementSibling; if (fb && fb.classList.contains('one-check-fb')) fb.textContent='';
+  }, true);
+  function clean(){ document.querySelectorAll('.one-check-btn').forEach(function(n){n.remove();}); if (graded()) document.querySelectorAll('.one-check-fb').forEach(function(n){n.remove();}); }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', clean); else clean();
+})();
+</script>
+<!--/CHECK-ONE-->
+<script id="g45-check">
+// Grades 4-5 answer checking: exact numbers, fractions in lowest terms (mixed or improper), text.
+function g45Parse(s){
+  s=String(s||'').trim().toLowerCase().replace(/[−–]/g,'-').replace(/\$/g,'').replace(/,/g,'').replace(/%$/,'');
+  var m=s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a;}
+  if(m){var w=+m[1],n=+m[2],d=+m[3];if(!d)return null;return {v:(w<0?-1:1)*(Math.abs(w)+n/d),frac:true,lowest:gcd(n,d)===1&&n<d};}
+  m=s.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+  if(m){var n2=+m[1],d2=+m[2];if(!d2)return null;return {v:n2/d2,frac:true,lowest:gcd(n2,d2)===1};}
+  s=s.replace(/\s+/g,'');
+  if(/^-?(\d+\.?\d*|\.\d+)$/.test(s))return {v:Number(s),frac:false,lowest:true};
+  return null;}
+function g45Text(s){return String(s||'').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/,/g,'').replace(/\$/g,'');}
+function isCorrect(student, expected){
+  if(!expected)return null;
+  return String(expected).split('|').some(function(e){
+    var pe=g45Parse(e), ps=g45Parse(student);
+    if(pe&&ps){
+      if(Math.abs(pe.v-ps.v)>1e-9*Math.max(1,Math.abs(pe.v)))return false;
+      if(pe.frac&&!ps.frac)return false;
+      if(pe.frac)return ps.lowest;
+      return true;}
+    return g45Text(student)===g45Text(e);});
+}
+</script>
+</body></html>

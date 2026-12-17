@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transformation Lab — Visual Explorer</title>
+<style>
+:root { --navy:#1a2a4a; --gold:#b8860b; --green:#059669; --red:#dc2626; --purple:#7c3aed; --blue:#0369a1; --orange:#ea580c; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Tahoma, sans-serif; background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 50%,#f5e6ff 100%); color:#1f2937; min-height:100vh; padding:20px 14px; line-height:1.55; }
+.container { max-width:1000px; margin:0 auto; }
+header { text-align:center; margin-bottom:20px; }
+.eyebrow { display:inline-block; background:var(--navy); color:#fff; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; padding:5px 14px; border-radius:999px; margin-bottom:10px; }
+h1 { font-size:1.9rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.tagline { color:#64748b; font-size:1rem; font-style:italic; }
+.back-link { display:inline-block; background:#FFD100; color:var(--navy); border:1.5px solid var(--gold); padding:9px 18px; border-radius:8px; text-decoration:none; font-weight:800; font-size:.9rem; margin-bottom:14px; }
+.back-link:hover { background:var(--gold); color:#fff; }
+.big-idea { background:linear-gradient(120deg,#fef3c7,#fef08a); border:2px solid var(--gold); border-radius:10px; padding:14px 18px; margin:16px 0; color:#78350f; }
+.card { background:#fff; border-radius:14px; padding:22px 26px; box-shadow:0 4px 14px rgba(0,0,0,0.08); margin:22px 0; border-top:5px solid var(--blue); }
+.card h2 { font-size:1.35rem; font-weight:900; color:var(--navy); margin-bottom:8px; }
+.problem-text { background:#f1f5f9; padding:12px 16px; border-left:4px solid var(--navy); border-radius:6px; margin:12px 0 16px; }
+.controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; background:#f8fafc; padding:14px 16px; border:1px solid #cbd5e1; border-radius:8px; margin:12px 0; justify-content:center; }
+.controls label { font-weight:700; color:var(--navy); display:flex; align-items:center; gap:6px; }
+.controls input[type=number], .controls select, .controls input[type=text] { padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:inherit; font-size:.95rem; width:90px; }
+.controls select { width:auto; }
+.controls input[type=range] { width:170px; }
+.controls button, .vbtn { padding:8px 14px; border-radius:8px; border:1.5px solid #1e40af; background:#2563eb; color:#fff; font-weight:800; cursor:pointer; font-family:inherit; font-size:.92rem; }
+.controls button.alt, .vbtn.alt { background:#f1f5f9; color:var(--navy); border-color:#cbd5e1; }
+.stage { display:flex; justify-content:center; margin:10px 0; overflow-x:auto; }
+.stage svg { max-width:100%; height:auto; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; }
+.readout { text-align:center; font-size:1.3rem; font-weight:900; color:var(--navy); margin:12px 0; }
+.readout small { display:block; font-size:.92rem; font-weight:700; color:#475569; margin-top:4px; }
+.tip { background:#eff6ff; border-left:4px solid var(--blue); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.94rem; }
+.steps { background:#f0fdf4; border-left:4px solid var(--green); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.95rem; font-family:Consolas,'Courier New',monospace; white-space:pre-wrap; }
+table.vt { border-collapse:collapse; margin:10px auto; font-size:.95rem; background:#fff; }
+table.vt th { background:var(--navy); color:#fff; padding:8px 12px; }
+table.vt td { padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-weight:700; }
+footer { text-align:center; margin-top:24px; color:#64748b; font-size:.82rem; padding-top:16px; border-top:1px dashed #cbd5e1; }
+</style>
+<style>.qlist .wsvis{display:inline-block;margin:8px 12px 6px 0;vertical-align:top}</style>
+</head>
+<body>
+<div class="container">
+<a href="msos-elective-hawaiian-quilts.html" class="back-link">← Course Home</a>
+<header>
+  <div class="eyebrow">Elective · Visual Explorer</div>
+  <h1>🧭 Transformation Lab</h1>
+  <p class="tagline">Reflect, rotate and slide a leaf on the coordinate plane. Watch the coordinates change.</p>
+</header>
+<div class="big-idea"><strong>The big idea:</strong> Every move has a rule. Reflection across the y-axis: (x, y) → (−x, y). Rotation 90°: (x, y) → (−y, x). Translation: (x, y) → (x + a, y + b).</div>
+<section class="card">
+<h2>🎯 Try It: Move the Leaf</h2>
+<div class="controls"><button onclick="trDo('rx')">Reflect x-axis</button><button onclick="trDo('ry')">Reflect y-axis</button><button onclick="trDo('rd')">Reflect y = x</button>
+<button onclick="trDo('r90')">Rotate 90°</button><button onclick="trDo('r180')">Rotate 180°</button><button onclick="trDo('r270')">Rotate 270°</button></div>
+<div class="controls"><label>Slide right <input type="number" id="trA" value="2" min="-9" max="9" style="width:60px"></label><label>up <input type="number" id="trB" value="-3" min="-9" max="9" style="width:60px"></label><button onclick="trDo('t')">Translate</button><button class="alt" onclick="trInit()">Reset</button></div>
+<div class="stage"><svg id="trSvg" viewBox="0 0 400 400" width="400" height="400"></svg></div><div class="readout" id="trRead"></div>
+</section>
+<footer>Mary, Star of the Sea School · Elective · Hawaiian Quilt Patterns &amp; Geometry · Dr. Park</footer>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function $(id){return document.getElementById(id);}
+function fmt(n,d){if(d==null)d=6;const r=Math.round(n*Math.pow(10,d))/Math.pow(10,d);return r.toLocaleString('en-US',{maximumFractionDigits:d});}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t;}return a;}
+
+let trP,trQ,trName;const TR0=[[1,1],[4,2],[5,5],[2,3]];
+function trInit(){trP=TR0.map(p=>p.slice());trQ=null;trName='';trDraw();}
+function trDo(k){const src=trQ||trP;if(trQ)trP=trQ;const a=+$('trA').value|0,b=+$('trB').value|0;
+ const f={rx:([x,y])=>[x,-y],ry:([x,y])=>[-x,y],rd:([x,y])=>[y,x],r90:([x,y])=>[-y,x],r180:([x,y])=>[-x,-y],r270:([x,y])=>[y,-x],t:([x,y])=>[x+a,y+b]}[k];
+ trQ=trP.map(f);trName={rx:'Reflection across the x-axis: (x, y) → (x, −y)',ry:'Reflection across the y-axis: (x, y) → (−x, y)',rd:'Reflection across y = x: (x, y) → (y, x)',r90:'Rotation 90° counterclockwise: (x, y) → (−y, x)',r180:'Rotation 180°: (x, y) → (−x, −y)',r270:'Rotation 270° counterclockwise: (x, y) → (y, −x)',t:`Translation: (x, y) → (x ${a<0?'−':'+'} ${Math.abs(a)}, y ${b<0?'−':'+'} ${Math.abs(b)})`}[k];trDraw();}
+function trDraw(){const svg=$('trSvg');const s=20,X=v=>200+v*s,Y=v=>200-v*s;let o='';
+ for(let v=-9;v<=9;v++){o+=`<line x1="${X(v)}" y1="${Y(-9.5)}" x2="${X(v)}" y2="${Y(9.5)}" stroke="${v?'#e2e8f0':'#64748b'}" stroke-width="${v?1:2}"/><line x1="${X(-9.5)}" y1="${Y(v)}" x2="${X(9.5)}" y2="${Y(v)}" stroke="${v?'#e2e8f0':'#64748b'}" stroke-width="${v?1:2}"/>`;if(v&&v%2===0)o+=`<text x="${X(v)}" y="${Y(0)+13}" font-size="9" text-anchor="middle" fill="#64748b">${v}</text><text x="${X(0)-4}" y="${Y(v)+3}" font-size="9" text-anchor="end" fill="#64748b">${v}</text>`;}
+ o+=`<line x1="${X(-9.5)}" y1="${Y(-9.5)}" x2="${X(9.5)}" y2="${Y(9.5)}" stroke="#cbd5e1" stroke-dasharray="4 4"/>`;
+ const poly=(P,c,l)=>`<polygon points="${P.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="${c}" fill-opacity=".5" stroke="${c}" stroke-width="2"/>`+P.map(([x,y],i)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="3.5" fill="${c}"/><text x="${X(x)+5}" y="${Y(y)-5}" font-size="10" font-weight="800" fill="${c}">${'ABCD'[i]}${l}</text>`).join('');
+ o+=poly(trP,'#b91c1c','');if(trQ)o+=poly(trQ,'#1d4ed8','′');svg.innerHTML=o;
+ const off=(trQ||[]).some(([x,y])=>Math.abs(x)>9||Math.abs(y)>9);
+ $('trRead').innerHTML=(trName||'Pick a move')+`<small>${trQ?trP.map((p,i)=>`${'ABCD'[i]}(${p}) → ${'ABCD'[i]}′(${trQ[i]})`).join(' · '):'Red is the pre-image. Each new move starts from the last image.'}${off?' · (part of the image is off the grid)':''}</small>`;}
+trInit();
+</script>
+</body></html>
